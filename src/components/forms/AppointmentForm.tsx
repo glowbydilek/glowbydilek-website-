@@ -98,10 +98,10 @@ export function AppointmentForm({
     // eslint-disable-next-line react-hooks/set-state-in-effect -- open the category of the preselected treatment
     setActive(sectionOf.get(wanted) ?? sections[0]?.id ?? "");
   }, [ids, sectionOf, sections]);
-  // Home visit from the URL (?plaats=thuis, ?place=home or ?yer=ev): open with "at my own address".
+  // Home visit from the URL (?plaats=adres, ?place=home or ?yer=ev): open with "at my own address".
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
-    if (q.get("plaats") === "thuis" || q.get("place") === "home" || q.get("yer") === "ev") {
+    if (q.get("plaats") === "adres" || q.get("place") === "home" || q.get("yer") === "ev") {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time sync from the URL after hydration
       setPlace("home");
     }
