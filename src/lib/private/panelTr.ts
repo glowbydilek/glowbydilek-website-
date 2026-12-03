@@ -19,6 +19,12 @@ export const TR: Record<string, string> = {
   "Schrijf eerst je antwoord.": "Önce yanıtını yaz.",
   "Versturen lukte niet. Probeer het opnieuw of antwoord via je mail-app.": "Gönderilemedi. Tekrar dene veya mail uygulamandan yanıtla.",
   "e-mail": "e-posta",
+  "Ontvangen": "Gelen",
+  "Verzonden": "Gönderilen",
+  "Aan": "Alıcı:",
+  "Ook in mailbox": "Mail kutusunda da var",
+  "Nog geen antwoorden verstuurd vanuit de agenda.": "Ajandadan henüz yanıt gönderilmedi.",
+  "Alle e-mails blijven ook bewaard in de mailbox van hello@glowbydilek.nl (Hostinger webmail). Er wordt daar niets verwijderd.": "Tüm e-postalar hello@glowbydilek.nl mail kutusunda (Hostinger webmail) da saklanır. Orada hiçbir şey silinmez.",
   "Vragen via de website en e-mails aan hello@glowbydilek.nl. Je kunt ze hier lezen en beantwoorden.": "Web sitesinden gelen sorular ve hello@glowbydilek.nl adresine gelen e-postalar. Hepsini burada okuyup yanıtlayabilirsin.",
   // ── Appointment page (request handling)
   "Bericht van de klant": "Müşterinin mesajı",
