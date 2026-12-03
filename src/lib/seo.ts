@@ -180,6 +180,8 @@ export function rootMetadata(locale: Locale): Metadata {
     authors: [{ name: siteConfig.name }],
     formatDetection: { telephone: false, email: false, address: false },
     robots: isIndexedLocale(locale) ? { index: true, follow: true } : { index: false, follow: true },
+    // Pinterest website claim (glowbydilek business account).
+    other: { "p:domain_verify": "0cf52ee041c13af0dd770058d772fbae" },
   };
 }
 
@@ -192,7 +194,7 @@ export function rootMetadata(locale: Locale): Metadata {
 export function businessJsonLd(locale: Locale) {
   const dict = getDictionary(locale);
   const c = siteConfig.contact;
-  const sameAs = c.instagram ? [`https://www.instagram.com/${c.instagram.replace(/^@/, "")}`] : undefined;
+  const sameAs = [...(c.instagram ? [`https://www.instagram.com/${c.instagram.replace(/^@/, "")}`] : []), "https://www.pinterest.com/glowbydilek/"];
   return {
     "@context": "https://schema.org",
     "@type": c.region ? "BeautySalon" : "Organization",
