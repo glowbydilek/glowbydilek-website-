@@ -10,7 +10,7 @@ export const guidesNl: Record<GuideKey, GuideCopy> = {
       title: "Persoonlijk ingepland,",
       titleEm: "stap voor stap.",
       subtitle:
-        "Er is geen automatisch boekingssysteem. Elke aanvraag wordt door Dilek zelf gelezen en persoonlijk bevestigd. Zo werkt dat, van het eerste bericht tot na je behandeling.",
+        "Je plant online, maar Dilek bekijkt elke aanvraag zelf en bevestigt je afspraak persoonlijk. Zo werkt dat, van het eerste bericht tot na je behandeling.",
     },
     sections: [
       {
