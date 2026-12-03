@@ -77,6 +77,9 @@ export const postIds = [
   "arm-back-waxing",
   "facial-and-head-massage",
   "deep-cleansing-facial-steps",
+  "ingrown-hairs",
+  "waxing-pain",
+  "waxing-shaving-laser",
 ] as const;
 export type PostId = (typeof postIds)[number];
 
@@ -93,6 +96,9 @@ export const postSlugs: Record<PostId, Record<Locale, string>> = {
   "arm-back-waxing": { nl: "armen-en-rug-waxen-vrouwen", en: "arm-and-back-waxing-women", tr: "kol-ve-sirt-agdasi" },
   "facial-and-head-massage": { nl: "gezichtsmassage-en-hoofdmassage", en: "facial-and-head-massage", tr: "yuz-ve-bas-masaji" },
   "deep-cleansing-facial-steps": { nl: "dieptereinigende-gezichtsbehandeling-stappen", en: "deep-cleansing-facial-steps", tr: "derin-yuz-temizligi-adimlari" },
+  "ingrown-hairs": { nl: "ingegroeide-haren-na-waxen-voorkomen", en: "ingrown-hairs-after-waxing", tr: "agda-sonrasi-batik-kil" },
+  "waxing-pain": { nl: "doet-waxen-pijn", en: "does-waxing-hurt", tr: "agda-acitir-mi" },
+  "waxing-shaving-laser": { nl: "waxen-scheren-of-laseren", en: "waxing-shaving-or-laser", tr: "agda-tiras-mi-lazer-mi" },
 };
 
 /** Publication date per article (ISO date). */
@@ -105,4 +111,7 @@ export const postDates: Record<PostId, string> = {
   "arm-back-waxing": "2026-11-24",
   "facial-and-head-massage": "2026-11-24",
   "deep-cleansing-facial-steps": "2026-11-24",
+  "ingrown-hairs": "2026-12-03",
+  "waxing-pain": "2026-12-03",
+  "waxing-shaving-laser": "2026-12-03",
 };
