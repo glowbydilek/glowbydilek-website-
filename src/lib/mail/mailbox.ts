@@ -1,6 +1,6 @@
 import "server-only";
 import { createHash, randomUUID } from "node:crypto";
-import { eq } from "drizzle-orm";
+import { eq, inArray, like } from "drizzle-orm";
 import type { DB } from "../db/client";
 import { inquiries, settings } from "../db/schema";
 import { getSetting, setSetting } from "../db/settings";
@@ -8,7 +8,7 @@ import { paragraphsToHtml } from "../notifications/templates";
 import { getMailConfig } from "./config";
 import { getImapConfig, imapDate, ImapSession } from "./imap";
 import { parseMail } from "./mime";
-import { sendMail } from "./send";
+import { sendMailWithCopy } from "./send";
 
 /**
  * Business mailbox ⇄ agenda.
@@ -32,7 +32,7 @@ export type MailboxState = { uidValidity: number; lastUid: number; lastRunAt: st
 const EMPTY: MailboxState = { uidValidity: 0, lastUid: 0, lastRunAt: null, lastError: null, imported: 0 };
 
 export type MailMeta = { messageId: string; references: string; subject: string; replyTo: string };
-export type SentReply = { at: string; text: string };
+export type SentReply = { at: string; text: string; to?: string; subject?: string; inMailbox?: boolean };
 
 export function mailboxConfigured(): boolean {
   return getImapConfig() !== null;
@@ -159,7 +159,7 @@ export async function replyToInquiry(db: DB, inquiryId: number, text: string): P
     headers["References"] = `${meta.references ? `${meta.references} ` : ""}${meta.messageId}`.slice(-900);
   }
   const paragraphs = body.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
-  await sendMail({
+  const raw = await sendMailWithCopy({
     to,
     subject,
     text: `${body}\n\n${quoted}`,
@@ -167,9 +167,47 @@ export async function replyToInquiry(db: DB, inquiryId: number, text: string): P
     headers,
     messageId: `<${randomUUID()}@glowbydilek.nl>`,
   });
+  // Keep a copy in the mailbox's Sent folder too, so every answer is also in Hostinger webmail.
+  const inMailbox = await Promise.race([saveToSent(raw), new Promise<boolean>((r) => setTimeout(() => r(false), 12_000))]);
   const prev = await sentReplies(db, inquiryId);
-  await setSetting(db, `mailbox:replies:${inquiryId}`, [...prev, { at: new Date().toISOString(), text: body.slice(0, 8000) }].slice(-20));
+  await setSetting(db, `mailbox:replies:${inquiryId}`, [...prev, { at: new Date().toISOString(), text: body.slice(0, 8000), to, subject, inMailbox } satisfies SentReply].slice(-20));
   await db.update(inquiries).set({ status: "replied", readAt: m.readAt ?? new Date() }).where(eq(inquiries.id, inquiryId));
+}
+
+/** Stores a sent message in the Sent folder of the mailbox. Never throws. */
+async function saveToSent(raw: Buffer): Promise<boolean> {
+  const cfg = getImapConfig();
+  if (!cfg) return false;
+  const s = new ImapSession(cfg);
+  try {
+    await s.open();
+    await s.login();
+    await s.append(await s.sentFolder(), raw);
+    return true;
+  } catch (err) {
+    console.error("[mailbox] copy to Sent failed:", err instanceof Error ? err.message.slice(0, 120) : "error");
+    return false;
+  } finally {
+    await s.close();
+  }
+}
+
+export type SentItem = SentReply & { inquiryId: number; name: string; email: string };
+
+/** Every answer sent from the agenda, newest first (for the "Gönderilen" view). */
+export async function allSentReplies(db: DB, limit = 200): Promise<SentItem[]> {
+  const rows = await db.select().from(settings).where(like(settings.key, "mailbox:replies:%"));
+  const ids = rows.map((r) => Number(r.key.slice("mailbox:replies:".length))).filter((n) => Number.isInteger(n) && n > 0);
+  const people = ids.length ? await db.select({ id: inquiries.id, name: inquiries.name, email: inquiries.email }).from(inquiries).where(inArray(inquiries.id, ids)) : [];
+  const byId = new Map(people.map((p) => [p.id, p]));
+  const out: SentItem[] = [];
+  for (const r of rows) {
+    const id = Number(r.key.slice("mailbox:replies:".length));
+    const who = byId.get(id);
+    if (!who || !Array.isArray(r.value)) continue;
+    for (const rep of r.value as SentReply[]) out.push({ ...rep, inquiryId: id, name: who.name, email: rep.to || who.email });
+  }
+  return out.sort((a, b) => b.at.localeCompare(a.at)).slice(0, limit);
 }
 
 /** Removes the stored mailbox data of a deleted message. */

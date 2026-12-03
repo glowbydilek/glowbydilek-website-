@@ -31,6 +31,7 @@ export class ImapSession {
   private pending: Pending | null = null;
   private greeting: ((ok: boolean) => void) | null = null;
   private greetingFail: ((e: Error) => void) | null = null;
+  private cont: (() => void) | null = null;
   private seq = 0;
   private failed: Error | null = null;
 
@@ -102,6 +103,12 @@ export class ImapSession {
       g(ok);
       return;
     }
+    if (r.text.startsWith("+") && this.cont) {
+      const c = this.cont;
+      this.cont = null;
+      c();
+      return;
+    }
     const p = this.pending;
     if (!p) return;
     if (r.text.startsWith(`${p.tag} `)) {
@@ -125,6 +132,35 @@ export class ImapSession {
     });
     if (res.status !== "OK") throw new Error(`IMAP ${command.split(" ")[0]} failed: ${res.text.slice(0, 80)}`);
     return res.untagged;
+  }
+
+  /** Finds the Sent folder (special-use \\Sent, else a folder named like "Sent"). */
+  async sentFolder(): Promise<string> {
+    const lines = await this.cmd('LIST "" "*"');
+    const boxes = lines
+      .map((l) => /^\* LIST \(([^)]*)\) (?:"[^"]*"|NIL) (?:"((?:[^"\\]|\\.)*)"|(\S+))$/i.exec(l.text))
+      .filter((m): m is RegExpExecArray => !!m)
+      .map((m) => ({ flags: m[1].toLowerCase(), name: m[2] !== undefined ? m[2].replace(/\\(.)/g, "$1") : m[3] }));
+    const special = boxes.find((b) => b.flags.includes("\\sent"));
+    if (special) return special.name;
+    const named = boxes.find((b) => /(^|[./])(sent|sent items|sent messages|verzonden)$/i.test(b.name));
+    return named?.name ?? "INBOX.Sent";
+  }
+
+  /** Stores a complete message in a folder (marked as read). */
+  async append(folder: string, raw: Buffer): Promise<void> {
+    if (this.failed) throw this.failed;
+    const sock = this.sock;
+    if (!sock) throw new Error("IMAP not connected");
+    const tag = `G${++this.seq}`;
+    const name = `"${folder.replace(/(["\\])/g, "\\$1")}"`;
+    const res = await new Promise<{ status: string; text: string; untagged: Response[] }>((resolve, reject) => {
+      this.pending = { tag, untagged: [], resolve, reject };
+      this.cont = () => sock.write(Buffer.concat([raw, Buffer.from("\r\n")]));
+      sock.write(`${tag} APPEND ${name} (\\Seen) {${raw.length}}\r\n`);
+    });
+    this.cont = null;
+    if (res.status !== "OK") throw new Error(`IMAP APPEND failed: ${res.text.slice(0, 80)}`);
   }
 
   async login() {
