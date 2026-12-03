@@ -6,6 +6,20 @@
  * melding = bildirim, opslaan = kaydet, annuleren = vazgeç.
  */
 export const TR: Record<string, string> = {
+  // Agenda › Berichten: business mailbox (hello@) in the agenda
+  "Antwoord aan": "Yanıt:",
+  "Antwoord versturen": "Yanıtı gönder",
+  "E-mail ophalen lukte niet. Probeer het later opnieuw.": "E-postalar alınamadı. Daha sonra tekrar dene.",
+  "E-mails worden automatisch opgehaald.": "E-postalar otomatik olarak alınır.",
+  "Je antwoord is verstuurd vanaf hello@glowbydilek.nl.": "Yanıtın hello@glowbydilek.nl adresinden gönderildi.",
+  "Jouw antwoord": "Senin yanıtın",
+  "Laatst gecontroleerd:": "Son kontrol:",
+  "Nieuwe e-mails opgehaald:": "Alınan yeni e-posta:",
+  "Nu e-mail ophalen": "E-postaları şimdi al",
+  "Schrijf eerst je antwoord.": "Önce yanıtını yaz.",
+  "Versturen lukte niet. Probeer het opnieuw of antwoord via je mail-app.": "Gönderilemedi. Tekrar dene veya mail uygulamandan yanıtla.",
+  "e-mail": "e-posta",
+  "Vragen via de website en e-mails aan hello@glowbydilek.nl. Je kunt ze hier lezen en beantwoorden.": "Web sitesinden gelen sorular ve hello@glowbydilek.nl adresine gelen e-postalar. Hepsini burada okuyup yanıtlayabilirsin.",
   // ── Appointment page (request handling)
   "Bericht van de klant": "Müşterinin mesajı",
   "E-mails en geschiedenis": "E-postalar ve geçmiş",

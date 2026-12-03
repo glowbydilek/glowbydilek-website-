@@ -28,6 +28,9 @@ export type OutgoingMail = {
   text: string;
   html: string;
   attachments?: { filename: string; content: Buffer; contentType: string }[];
+  /** Extra headers, e.g. In-Reply-To / References for threaded replies. */
+  headers?: Record<string, string>;
+  messageId?: string;
 };
 
 export function mailConfigured(): boolean {
@@ -45,6 +48,8 @@ export async function sendMail(m: OutgoingMail): Promise<void> {
     subject: m.subject,
     text: m.text,
     html: m.html,
+    ...(m.headers ? { headers: m.headers } : {}),
+    ...(m.messageId ? { messageId: m.messageId } : {}),
     ...(m.attachments?.length ? { attachments: m.attachments.map((a) => ({ filename: a.filename, content: a.content, contentType: a.contentType })) } : {}),
   });
 }

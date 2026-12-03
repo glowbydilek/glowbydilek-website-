@@ -23,6 +23,16 @@ In hPanel go to **Websites → glowbydilek.nl → (Node.js app) → Environment 
 - Do **not** paste the password into chat, email or GitHub. Enter it only in Hostinger's environment-variable screen.
 - The mailbox, MX/SPF/DKIM records and DNS do **not** need to change. Mail is sent *from* `hello@glowbydilek.nl` through its own SMTP server, so existing SPF/DKIM records apply.
 
+## Mailbox in the agenda (hello@ → Agenda › Berichten)
+
+New emails in the `hello@glowbydilek.nl` INBOX are imported as messages under **Agenda → Berichten** (topic *E-mail*), so every customer question is read and answered in one place. `src/lib/mail/imap.ts` opens the mailbox read-only over IMAP/TLS (`imap.hostinger.com:993`, same account as SMTP; optional overrides `IMAP_HOST`, `IMAP_PORT`, `IMAP_USER`, `IMAP_PASS`) and downloads with `BODY.PEEK`, so mail stays unread in the mailbox and nothing is ever deleted there.
+
+- Runs on every cron tick, when Berichten is opened (at most once a minute) and with the **Nu e-mail ophalen** button. The first run imports the last 14 days.
+- Skipped: mail from our own address (the site's own notifications), newsletters, auto-replies and bounces.
+- Each Message-ID is imported once (`settings` key `mailbox:mid:<sha1>`); progress is kept in `mailbox:imap`.
+- New imported messages create the usual "Nieuw bericht van een klant" notification and push.
+- **Antwoord versturen** on a message sends the reply from `hello@` (threaded with In-Reply-To/References), keeps a copy under the message and marks it *Beantwoord*.
+
 ## Behaviour
 
 | Situation | Visitor sees | Server |
