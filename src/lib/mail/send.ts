@@ -1,5 +1,6 @@
 import "server-only";
 import nodemailer, { type Transporter } from "nodemailer";
+import MailComposer from "nodemailer/lib/mail-composer";
 import { getMailConfig, type MailConfig } from "./config";
 
 let cached: { key: string; transporter: Transporter } | null = null;
@@ -52,6 +53,29 @@ export async function sendMail(m: OutgoingMail): Promise<void> {
     ...(m.messageId ? { messageId: m.messageId } : {}),
     ...(m.attachments?.length ? { attachments: m.attachments.map((a) => ({ filename: a.filename, content: a.content, contentType: a.contentType })) } : {}),
   });
+}
+
+/**
+ * Builds the complete message once, sends exactly those bytes and returns them,
+ * so the same message can also be stored in the mailbox's Sent folder.
+ */
+export async function sendMailWithCopy(m: OutgoingMail): Promise<Buffer> {
+  const cfg = getMailConfig();
+  if (!cfg) throw new Error("SMTP is not configured");
+  const node = new MailComposer({
+    from: { name: cfg.fromName, address: cfg.user },
+    to: m.to,
+    replyTo: m.replyTo,
+    subject: m.subject,
+    text: m.text,
+    html: m.html,
+    date: new Date(),
+    ...(m.headers ? { headers: m.headers } : {}),
+    ...(m.messageId ? { messageId: m.messageId } : {}),
+  }).compile();
+  const raw = await new Promise<Buffer>((resolve, reject) => node.build((err, buf) => (err ? reject(err) : resolve(buf))));
+  await transporterFor(cfg).sendMail({ envelope: { from: cfg.user, to: [m.to] }, raw });
+  return raw;
 }
 
 export function ownerAddress(): string {
