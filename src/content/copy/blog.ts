@@ -37,7 +37,7 @@ const noord: Record<Locale, ArticleCopy> = {
       title: "Schoonheidssalon voor vrouwen",
       titleEm: "in Amsterdam-Noord.",
       subtitle:
-        "Glow by Dilek zit in Amsterdam-Noord: waxen, gezichtsbehandelingen en massages, uitsluitend voor vrouwen en altijd op afspraak. Dilek ontvangt je persoonlijk; waxen kan op afspraak ook op je eigen adres.",
+        "Glow by Dilek zit in Amsterdam-Noord: waxen, gezichtsbehandelingen en massages, uitsluitend voor vrouwen en altijd op afspraak. Dilek ontvangt je persoonlijk; elke behandeling kan op afspraak ook op je eigen adres.",
     },
     sections: [
       {
@@ -101,7 +101,7 @@ const noord: Record<Locale, ArticleCopy> = {
       title: "Women-only beauty salon",
       titleEm: "in Amsterdam-Noord.",
       subtitle:
-        "Glow by Dilek is in Amsterdam-Noord: waxing, facials and massages, for women only and always by appointment. Dilek welcomes you personally; waxing can also be done at your own address by appointment.",
+        "Glow by Dilek is in Amsterdam-Noord: waxing, facials and massages, for women only and always by appointment. Dilek welcomes you personally; every treatment can also be done at your own address by appointment.",
     },
     sections: [
       {
@@ -165,7 +165,7 @@ const noord: Record<Locale, ArticleCopy> = {
       title: "Kadınlara özel güzellik salonu",
       titleEm: "Amsterdam-Noord'da.",
       subtitle:
-        "Glow by Dilek Amsterdam-Noord'dadır: ağda, yüz bakımı ve masaj; yalnızca kadınlara ve her zaman randevuyla. Dilek seni kişisel olarak karşılar; ağda randevuyla evinde de yapılabilir.",
+        "Glow by Dilek Amsterdam-Noord'dadır: ağda, yüz bakımı ve masaj; yalnızca kadınlara ve her zaman randevuyla. Dilek seni kişisel olarak karşılar; tüm bakımlar randevuyla evinde de yapılabilir.",
     },
     sections: [
       {
