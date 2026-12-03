@@ -30,8 +30,11 @@ export function BookingModes({
 
   useEffect(() => {
     const wanted = preselectedTreatment(window.location.search);
+    const q = new URLSearchParams(window.location.search);
+    // A home visit is always arranged by request, so open that panel.
+    const home = q.get("plaats") === "thuis" || q.get("place") === "home" || q.get("yer") === "ev";
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time sync from the URL after hydration
-    if (wanted && !bookableIds.includes(wanted)) setMode("request");
+    if (home || (wanted && !bookableIds.includes(wanted))) setMode("request");
   }, [bookableIds]);
 
   const order: Mode[] = ["slot", "request"];
