@@ -28,7 +28,7 @@ export default async function Message({ params, searchParams }: { params: Promis
   const btn = "inline-flex min-h-11 items-center rounded-full border border-ink/25 px-4 text-sm";
   return (
     <>
-      <PageHeader title={m.name} subtitle={`${TOPIC[m.topic] ?? m.topic} · ${formatLocal(m.createdAt, "nl", { dateStyle: "long", timeStyle: "short" })}`} />
+      <PageHeader title={m.name} subtitle={`${t(TOPIC[m.topic] ?? m.topic)} · ${formatLocal(m.createdAt, "nl", { dateStyle: "long", timeStyle: "short" })}`} />
       <Card>
         <dl className="mb-4 grid grid-cols-[6rem_1fr] gap-2 text-sm">
           <dt className="text-muted">{t("E-mail")}</dt>
@@ -72,7 +72,7 @@ export default async function Message({ params, searchParams }: { params: Promis
             <form key={s} action={inquiryAction}>
               <input type="hidden" name="id" value={m.id} />
               <input type="hidden" name="status" value={s} />
-              <button className={btn}>{l}</button>
+              <button className={btn}>{t(l)}</button>
             </form>
           ))}
           <form action={inquiryAction}>
