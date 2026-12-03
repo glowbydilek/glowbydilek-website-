@@ -46,9 +46,12 @@ self.addEventListener("notificationclick", (event) => {
   event.waitUntil((async () => {
     const all = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
     for (const c of all) {
-      if (new URL(c.url).pathname.indexOf("/agenda") === 0 && "focus" in c) {
-        await c.focus();
-        if ("navigate" in c) return c.navigate(url);
+      if (new URL(c.url).pathname.indexOf("/agenda") === 0) {
+        try { if ("focus" in c) await c.focus(); } catch (e) {}
+        // navigate() is missing or fails on some phones (iPhone, or a window the worker does not control):
+        // then the open page is told to go there itself.
+        try { if ("navigate" in c && (await c.navigate(url))) return; } catch (e) {}
+        try { c.postMessage({ type: "open", url: url }); } catch (e) {}
         return;
       }
     }
