@@ -128,7 +128,7 @@ export default async function MeldingenPage({ searchParams }: { searchParams: Pr
           <span className="text-muted" aria-hidden="true">›</span>
         </summary>
       <div className="grid gap-5 p-4 pt-0 lg:grid-cols-2">
-        <Card title={t("Meldingen op je telefoon")}>
+        <Card>
           <p className="mb-3 text-sm text-muted">
             {t("Krijg direct een melding bij een nieuwe afspraakaanvraag, een bericht van een klant of een probleem met een factuur — ook als de Agenda dicht is. Het getal op het app-icoon is het aantal acties dat nog op je wacht. Op het vergrendelscherm staan nooit namen, gezondheidsgegevens of bedragen.")}
           </p>

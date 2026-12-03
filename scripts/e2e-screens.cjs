@@ -86,8 +86,9 @@ const name = (u) => (u === "/" ? "home" : u.replace(/^\//, "").replace(/\//g, "_
     await p.getByRole("button", { name: "Inloggen" }).click();
     await p.waitForURL(`${BASE}/agenda`);
     log.push("✓ owner login");
-    // Turkish is the default panel language; take the first set in Dutch.
-    await p.getByRole("button", { name: "NL" }).first().click();
+    // Turkish is the default panel language; take the first set in Dutch (NL/TR lives in the menu on a phone).
+    await p.locator('button[aria-controls="panel-menu"]').click();
+    await p.locator("#panel-menu").getByRole("button", { name: "NL" }).click();
     await p.waitForTimeout(800);
   } catch (e) {
     log.push(`✗ login: ${String(e.message).split("\n")[0]}`);
@@ -127,7 +128,8 @@ const name = (u) => (u === "/" ? "home" : u.replace(/^\//, "").replace(/\//g, "_
   // NL/TR switch: Turkish versions of a few daily screens.
   try {
     await p.goto(`${BASE}/agenda`);
-    await p.getByRole("button", { name: "TR" }).first().click();
+    await p.locator('button[aria-controls="panel-menu"]').click();
+    await p.locator("#panel-menu").getByRole("button", { name: "TR" }).click();
     await p.waitForTimeout(800);
     for (const u of ["/agenda", "/agenda/afspraak/nieuw", "/agenda/meldingen", "/admin/prijzen", "/agenda/klanten"]) {
       await p.goto(BASE + u, { waitUntil: "networkidle" });
@@ -136,6 +138,17 @@ const name = (u) => (u === "/" ? "home" : u.replace(/^\//, "").replace(/\//g, "_
     log.push("✓ Turkish screenshots");
   } catch (e) {
     log.push(`✗ Turkish: ${String(e.message).split("\n")[0]}`);
+  }
+  // Agenda menu on a phone (bottom sheet with tiles).
+  try {
+    await p.goto(`${BASE}/agenda`, { waitUntil: "networkidle" });
+    await p.locator('button[aria-controls="panel-menu"]').click();
+    await p.locator("#panel-menu").waitFor();
+    await p.waitForTimeout(300);
+    await p.screenshot({ path: path.join(SHOTS, "iphone-agenda-menu.png") });
+    log.push("✓ agenda menu");
+  } catch (e) {
+    log.push(`✗ agenda menu: ${String(e.message).split("\n")[0]}`);
   }
   fs.writeFileSync(path.join(SHOTS, "report.txt"), log.join("\n") + "\n");
   console.log(log.join("\n"));
