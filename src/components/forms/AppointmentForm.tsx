@@ -60,10 +60,10 @@ export function AppointmentForm({
   const [values, setValues] = useState(empty);
   const [treatments, setTreatments] = useState<string[]>([]);
   const [timeRange, setTimeRange] = useState<TimeRange | "">("");
-  // Owner (25 Nov 2026): waxing can also be done at the client's own address, by appointment.
+  // Owner (3 Dec 2026): every treatment can also be done at the client's own address, by appointment.
   const [place, setPlace] = useState<"salon" | "home">("salon");
-  const waxingPicked = treatments.some((id) => sectionOf.get(id) === "waxing");
-  const atHome = waxingPicked && place === "home";
+  const anyPicked = treatments.length > 0;
+  const atHome = anyPicked && place === "home";
   const [privacy, setPrivacy] = useState(false);
   const [honeypot, setHoneypot] = useState("");
   const [errors, setErrors] = useState<Record<string, ErrorCode>>({});
@@ -257,7 +257,7 @@ export function AppointmentForm({
         )}
       </fieldset>
 
-      {waxingPicked && (
+      {anyPicked && (
         <fieldset className="min-w-0">
           <legend className="text-[0.72rem] font-medium uppercase tracking-[0.18em] text-ink">{PLACE[locale].legend}</legend>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -384,21 +384,21 @@ const PLACE: Record<"nl" | "en" | "tr", { legend: string; salon: string; home: s
     legend: "Waar wil je waxen?",
     salon: "In de salon (Amsterdam-Noord)",
     home: "Op mijn eigen adres",
-    homeHint: "Waxen kan op afspraak ook op je eigen adres, in Amsterdam en omgeving. Zet je adres bij de opmerkingen of Dilek vraagt het persoonlijk.",
-    tag: "[Waxen op mijn eigen adres]",
+    homeHint: "Alle behandelingen kunnen op afspraak ook op je eigen adres, in Amsterdam en omgeving. Zet je adres bij de opmerkingen of Dilek vraagt het persoonlijk.",
+    tag: "[Op mijn eigen adres]",
   },
   en: {
     legend: "Where would you like your waxing?",
     salon: "At the salon (Amsterdam-Noord)",
     home: "At my own address",
-    homeHint: "Waxing can also be done at your own address by appointment, in Amsterdam and the surrounding area. Add your address in the notes or Dilek will ask personally.",
-    tag: "[Waxing at my own address]",
+    homeHint: "Every treatment can also be done at your own address by appointment, in Amsterdam and the surrounding area. Add your address in the notes or Dilek will ask personally.",
+    tag: "[At my own address]",
   },
   tr: {
     legend: "Ağdayı nerede istersin?",
     salon: "Salonda (Amsterdam-Noord)",
     home: "Kendi adresimde",
-    homeHint: "Ağda randevuyla kendi adresinde de yapılabilir; Amsterdam ve çevresinde. Adresini notlara yaz ya da Dilek kişisel olarak sorar.",
-    tag: "[Ağda kendi adresimde]",
+    homeHint: "Tüm bakımlar randevuyla kendi adresinde de yapılabilir; Amsterdam ve çevresinde. Adresini notlara yaz ya da Dilek kişisel olarak sorar.",
+    tag: "[Kendi adresimde]",
   },
 };

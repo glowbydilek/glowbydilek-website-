@@ -301,7 +301,7 @@ export const faqPageNl: FaqPageCopy = {
         },
         {
           q: "Kan Dilek ook bij mij langskomen?",
-          a: "Ja, waxen kan op afspraak ook op je eigen adres, in Amsterdam en omgeving. Kies bij je aanvraag ‘Op mijn eigen adres’; Dilek stemt de afspraak persoonlijk met je af.",
+          a: "Ja, alle behandelingen (waxen, gezichtsbehandelingen, massages en lichaamsbehandelingen) kunnen op afspraak ook op je eigen adres, in Amsterdam en omgeving. Kies bij je aanvraag ‘Op mijn eigen adres’; Dilek stemt de afspraak persoonlijk met je af.",
         },
         {
           q: "Wat kost een full Brazilian (Hollywood) wax?",

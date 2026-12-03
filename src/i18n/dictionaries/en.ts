@@ -101,7 +101,7 @@ export const en: Dictionary = {
   common: {
     byAppointment: "By appointment only",
     location: "Glow by Dilek is in Amsterdam-Noord and works by appointment only. Dilek shares the exact address personally after confirmation.",
-    homeVisit: "Waxing can also be done at your own address by appointment, in Amsterdam and the surrounding area. Choose ‘At my own address’ in your request.",
+    homeVisit: "Every treatment (waxing, facials, massage and body) can also be done at your own address by appointment, in Amsterdam and the surrounding area. Choose ‘At my own address’ in your request.",
     onRequest: "On request",
     goodToKnow: "Good to know",
     moodImage: "Mood image",
