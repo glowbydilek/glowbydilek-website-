@@ -10,6 +10,9 @@
 import type { Locale, RouteKey } from "../../i18n/config";
 import type { PostId } from "../slugs";
 import type { QA } from "./types";
+import { ingrownHairs } from "./posts/ingrown-hairs";
+import { waxingPain } from "./posts/waxing-pain";
+import { waxingShavingLaser } from "./posts/waxing-shaving-laser";
 
 export type ArticleSection = { title: string; paragraphs?: string[]; items?: string[] };
 
@@ -44,7 +47,7 @@ const noord: Record<Locale, ArticleCopy> = {
         title: "Uitsluitend voor vrouwen",
         paragraphs: [
           "Bij Glow by Dilek in Amsterdam-Noord zijn alle behandelingen alleen voor vrouwen. Je wordt persoonlijk geholpen door Dilek zelf, in alle rust en zonder haast. Zo voelt ook een eerste afspraak of een intieme behandeling vertrouwd.",
-          "Er is geen automatisch boekingssysteem: Dilek leest elke aanvraag zelf en bevestigt je afspraak persoonlijk.",
+          "Je kiest online je behandeling en een moment dat je uitkomt; Dilek bekijkt elke aanvraag zelf en bevestigt je afspraak persoonlijk.",
         ],
       },
       {
@@ -108,7 +111,7 @@ const noord: Record<Locale, ArticleCopy> = {
         title: "For women only",
         paragraphs: [
           "At Glow by Dilek in Amsterdam-Noord, every treatment is for women only. You are looked after personally by Dilek herself, calmly and without rushing. That makes even a first appointment or an intimate treatment feel familiar.",
-          "There is no automatic booking system: Dilek reads every request herself and confirms your appointment personally.",
+          "You choose your treatment and a time that suits you online; Dilek looks at every request herself and confirms your appointment personally.",
         ],
       },
       {
@@ -172,7 +175,7 @@ const noord: Record<Locale, ArticleCopy> = {
         title: "Yalnızca kadınlara",
         paragraphs: [
           "Amsterdam-Noord'daki Glow by Dilek'te tüm bakımlar yalnızca kadınlara yöneliktir. Seninle Dilek bizzat, sakin ve acele etmeden ilgilenir. Böylece ilk randevu ya da intim bir bakım bile güven verir.",
-          "Otomatik bir rezervasyon sistemi yoktur: Dilek her talebi kendisi okur ve randevunu kişisel olarak onaylar.",
+          "Bakımını ve sana uygun zamanı online seçersin; Dilek her talebi kendisi inceler ve randevunu kişisel olarak onaylar.",
         ],
       },
       {
@@ -1509,6 +1512,9 @@ const posts: Record<PostId, Record<Locale, ArticleCopy>> = {
       pages: ["prices", "booking", "noord"],
     },
   },
+  "ingrown-hairs": ingrownHairs,
+  "waxing-pain": waxingPain,
+  "waxing-shaving-laser": waxingShavingLaser,
 };
 
 export function noordCopy(locale: Locale): ArticleCopy {

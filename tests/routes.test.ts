@@ -18,7 +18,7 @@ test("every page has a unique path per language", () => {
     }
   }
   // static pages + categories + treatments, in three languages (NL, EN, TR)
-  assert.equal(seen.size, (15 + 3 + 13 + 8) * 3); // 15 static (incl. reviews, services overview, Noord, blog) + 3 categories + 13 treatments + 8 articles
+  assert.equal(seen.size, (15 + 3 + 13 + 11) * 3); // 15 static (incl. reviews, services overview, Noord, blog) + 3 categories + 13 treatments + 11 articles
 });
 
 test("category routes match the agreed URLs", () => {

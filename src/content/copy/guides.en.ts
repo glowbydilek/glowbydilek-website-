@@ -10,7 +10,7 @@ export const guidesEn: Record<GuideKey, GuideCopy> = {
       title: "Personally planned,",
       titleEm: "step by step.",
       subtitle:
-        "There is no automatic booking system. Every request is read by Dilek herself and confirmed personally. Here is how it works, from your first message to after your treatment.",
+        "You book online, but Dilek looks at every request herself and confirms your appointment personally. Here is how it works, from your first message to after your treatment.",
     },
     sections: [
       {
