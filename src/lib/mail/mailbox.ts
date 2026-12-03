@@ -75,6 +75,13 @@ export function syncMailbox(db: DB): Promise<{ imported: number; error?: string 
   return running.catch((err: unknown) => ({ imported: 0, error: err instanceof Error ? err.message : "error" }));
 }
 
+/** Like syncMailbox, but skips when the last run was less than `minAgeMs` ago. */
+export async function syncMailboxIfStale(db: DB, minAgeMs = 60_000): Promise<{ imported: number; error?: string }> {
+  const st = await mailboxState(db);
+  if (st.lastRunAt && Date.now() - new Date(st.lastRunAt).getTime() < minAgeMs) return { imported: 0 };
+  return syncMailbox(db);
+}
+
 async function runSync(db: DB): Promise<{ imported: number }> {
   const cfg = getImapConfig();
   if (!cfg) return { imported: 0 };
