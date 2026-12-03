@@ -53,6 +53,9 @@ const nextConfig = {
   // Embedded PDF fonts are read from disk at runtime (lib/pdf/fonts.ts).
   outputFileTracingIncludes: { "/**": ["./assets/pdf-fonts/**"] },
   poweredByHeader: false,
+  // Hostinger's CDN honours stale-while-revalidate. Next.js's default (one year) let
+  // phones keep getting an old copy of a page long after a deploy; cap it at 10 minutes.
+  expireTime: 600,
   /**
    * Convenience redirects for short or guessable URLs. No existing page URL
    * changed in this release; category anchors (/waxbehandelingen#face) keep
