@@ -129,6 +129,7 @@ export const TR: Record<string, string> = {
   "Openen en afhandelen": "Aç ve hallet",
   "Geen openstaande acties.": "Bekleyen işlem yok.",
   "Geen meldingen in deze lijst.": "Bu listede bildirim yok.",
+  "Het nazorgbericht staat klaar.": "Bakım sonrası mesajı hazır.",
   "Er wacht niets op je. Nieuwe aanvragen, berichten en problemen verschijnen hier.": "Seni bekleyen bir şey yok. Yeni talepler, mesajlar ve sorunlar burada görünür.",
   "Meldingen op je telefoon": "Telefonuna bildirim",
   "Aangemelde apparaten": "Kayıtlı cihazlar",
