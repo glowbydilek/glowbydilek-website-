@@ -11,7 +11,7 @@ export const guidesTr: Record<GuideKey, GuideCopy> = {
       title: "Kişisel planlama,",
       titleEm: "adım adım.",
       subtitle:
-        "Otomatik bir rezervasyon sistemi yok. Her talebi Dilek kendisi okur ve kişisel olarak onaylar. İlk mesajından bakımından sonrasına kadar süreç şöyle işler.",
+        "Randevunu online planlarsın, ama her talebi Dilek kendisi inceler ve kişisel olarak onaylar. İlk mesajından bakımından sonrasına kadar süreç şöyle işler.",
     },
     sections: [
       {
