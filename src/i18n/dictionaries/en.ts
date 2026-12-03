@@ -72,7 +72,7 @@ export const en: Dictionary = {
     aftercare: "Aftercare",
     faq: "FAQ",
     reviews: "Reviews",
-    noord: "Amsterdam-Noord",
+    noord: "Amsterdam",
     blog: "Blog",
     categories: "Treatments by category",
     allTreatments: "All treatments",
