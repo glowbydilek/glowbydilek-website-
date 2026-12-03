@@ -85,7 +85,8 @@ export function AppointmentActions(p: Props) {
     <div className="space-y-3">
       {pending && (
         <>
-          <Panel title={p.hasExactTime ? "✓ Bevestigen" : "✓ Bevestigen op een tijdstip"} open>
+          <p className="px-1 font-serif text-xl text-ink">{t("Wat wil je doen met deze aanvraag?")}</p>
+          <Panel title={t(p.hasExactTime ? "✓ Bevestigen" : "✓ Bevestigen op een tijdstip")} open>
             <ActionForm action={appointmentAction}>
               <Hidden id={p.id} op="approve" />
               {!p.hasExactTime ? (
@@ -97,10 +98,10 @@ export function AppointmentActions(p: Props) {
               <label className="flex min-h-11 items-center gap-3 text-sm">
                 <input type="checkbox" name="allowOutsideHours" className="h-5 w-5" /> {t("Toestaan buiten mijn werktijden")}
               </label>
-              <SubmitButton pending="Bezig met bevestigen…">Afspraak bevestigen{p.hasEmail ? " en klant mailen" : ""}</SubmitButton>
+              <SubmitButton pending="Bezig met bevestigen…">{t(p.hasEmail ? "Afspraak bevestigen en klant mailen" : "Afspraak bevestigen")}</SubmitButton>
             </ActionForm>
           </Panel>
-          <Panel title="↻ Ander tijdstip voorstellen">
+          <Panel title={t("↻ Ander tijdstip voorstellen")}>
             <ActionForm action={appointmentAction}>
               <Hidden id={p.id} op="propose" />
               <WhenFields day={p.day} time={p.time} duration={p.duration} />
