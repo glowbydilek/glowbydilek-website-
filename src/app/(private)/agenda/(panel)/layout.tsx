@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { and, eq, inArray, sql } from "drizzle-orm";
+import { AppFreshness } from "@/components/private/AppFreshness";
 import { BadgeSync } from "@/components/private/BadgeSync";
 import { PanelShell } from "@/components/private/PanelShell";
 import { badgeCount, syncNotifications } from "@/lib/notify/service";
@@ -81,6 +82,7 @@ export default async function AgendaLayout({ children }: { children: ReactNode }
   const tabs = allTabs.filter((t) => allowed(t.href)).map((t) => ({ ...t, label: pt(lang, `tab:${t.href}`, pt(lang, t.href, t.label)) }));
   return (
     <PanelShell area="agenda" nav={nav} tabs={tabs} subnav={subnav} moreLabel={lang === "tr" ? "Ayarlar ve yönetim" : "Instellingen & beheer"} lang={lang} alerts={owner ? { href: "/agenda/meldingen", count: actions, label: pt(lang, "/agenda/meldingen", "Meldingen") } : undefined}>
+      <AppFreshness />
       {owner && <BadgeSync initial={actions} />}
       {children}
     </PanelShell>
