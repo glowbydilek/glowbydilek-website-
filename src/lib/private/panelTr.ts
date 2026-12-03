@@ -6,6 +6,15 @@
  * melding = bildirim, opslaan = kaydet, annuleren = vazgeç.
  */
 export const TR: Record<string, string> = {
+  // ── Appointment page (request handling)
+  "Bericht van de klant": "Müşterinin mesajı",
+  "E-mails en geschiedenis": "E-postalar ve geçmiş",
+  "Wat wil je doen met deze aanvraag?": "Bu taleple ne yapmak istiyorsun?",
+  "✓ Bevestigen": "✓ Onayla",
+  "↻ Ander tijdstip voorstellen": "↻ Başka bir saat öner",
+  "Afspraak bevestigen en klant mailen": "Randevuyu onayla ve müşteriye e-posta gönder",
+  "Afspraak bevestigen": "Randevuyu onayla",
+  bezig: "gönderiliyor",
   // ── Common
   Opslaan: "Kaydet",
   Bewaren: "Kaydet",

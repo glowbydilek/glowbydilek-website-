@@ -124,6 +124,13 @@ export default async function AppointmentPage({ params, searchParams }: { params
           </Notice>
         </div>
       )}
+      {appt.customerNote && (
+        <div className="mb-5">
+          <Card title={t("Bericht van de klant")}>
+            <p className="whitespace-pre-wrap text-[1.05rem] leading-relaxed text-ink">{appt.customerNote}</p>
+          </Card>
+        </div>
+      )}
       <div className="grid [&>*]:min-w-0 gap-5 lg:grid-cols-[1fr_1.1fr]">
         <div className="space-y-5">
           <Card title={t("Gegevens")}>
@@ -139,17 +146,11 @@ export default async function AppointmentPage({ params, searchParams }: { params
               <dt className="text-muted">{t("E-mail")}</dt>
               <dd className="break-all">{customer.email ? <a className="underline" href={`mailto:${customer.email}`}>{customer.email}</a> : "—"}</dd>
               <dt className="text-muted">{t("Bron")}</dt>
-              <dd>{appt.source === "manual" ? "Door jou ingevoerd" : "Aanvraag via de website"}</dd>
+              <dd>{t(appt.source === "manual" ? "Door jou ingevoerd" : "Aanvraag via de website")}</dd>
               {appt.requestedAlternative && (
                 <>
                   <dt className="text-muted">{t("Ook mogelijk")}</dt>
                   <dd>{appt.requestedAlternative}</dd>
-                </>
-              )}
-              {appt.customerNote && (
-                <>
-                  <dt className="text-muted">{t("Opmerking klant")}</dt>
-                  <dd className="whitespace-pre-wrap">{appt.customerNote}</dd>
                 </>
               )}
               <dt className="text-muted">{t("Aangemaakt")}</dt>
@@ -253,14 +254,16 @@ export default async function AppointmentPage({ params, searchParams }: { params
               </details>
             </Card>
           )}
-          <Card title={t("E-mails")}>
+          <details className="rounded-2xl border border-line bg-white p-4 sm:p-5">
+            <summary className="flex min-h-11 cursor-pointer items-center font-medium">{t("E-mails en geschiedenis")}</summary>
+            <h3 className="mb-2 mt-3 text-sm font-medium text-muted">{t("E-mails")}</h3>
             {mails.length ? (
               <ul className="divide-y divide-line text-sm">
                 {mails.map((m) => (
                   <li key={m.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
                     <span className="min-w-0 flex-1 basis-56 break-words">{m.subject}</span>
                     <span className="text-xs text-muted">
-                      {MAIL_NL[m.status] ?? m.status}
+                      {t(MAIL_NL[m.status] ?? m.status)}
                       {m.status === "sent" && m.sentAt ? ` · ${formatLocal(m.sentAt, "nl", { dateStyle: "short", timeStyle: "short" })}` : ""}
                       {m.status === "pending" && m.kind === "reminder" ? ` · gepland ${formatLocal(m.sendAfter, "nl", { dateStyle: "short", timeStyle: "short" })}` : ""}
                     </span>
@@ -270,18 +273,18 @@ export default async function AppointmentPage({ params, searchParams }: { params
             ) : (
               <p className="text-sm text-muted">{t("Nog geen e-mails.")}</p>
             )}
-          </Card>
-          <Card title={t("Geschiedenis")}>
+            <h3 className="mb-2 mt-4 text-sm font-medium text-muted">{t("Geschiedenis")}</h3>
             <ol className="space-y-1.5 text-sm">
               {events.map((e) => (
                 <li key={e.id} className="flex justify-between gap-3">
-                  <span>{EVENT_NL[e.type] ?? e.type}</span>
+                  <span>{t(EVENT_NL[e.type] ?? e.type)}</span>
                   <span className="text-xs text-muted">{formatLocal(e.createdAt, "nl", { dateStyle: "short", timeStyle: "short" })}</span>
                 </li>
               ))}
             </ol>
-          </Card>
+          </details>
         </div>
+        <div className="order-first lg:order-none">
         <AppointmentActions
           id={appt.id}
           status={appt.status}
@@ -296,6 +299,7 @@ export default async function AppointmentPage({ params, searchParams }: { params
           treatments={allTreatments.map((t) => ({ id: t.id, name: t.name }))}
           currentTreatments={items.map((i) => i.treatmentId)}
         />
+        </div>
       </div>
     </>
   );
