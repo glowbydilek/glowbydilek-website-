@@ -151,9 +151,9 @@ export const ZONES: Record<string, Zone> = {
 const t = {
   seoTitle: { nl: (n: string) => `${n} in Amsterdam`, en: (n: string) => `${n} in Amsterdam`, tr: (n: string) => `Amsterdam'da ${n.toLocaleLowerCase("tr")}` },
   seoDescription: {
-    nl: (z: string) => `${z[0].toUpperCase()}${z.slice(1)} waxen in Amsterdam-Noord, uitsluitend voor vrouwen en op afspraak. Lees hoe het gaat, hoe je je voorbereidt en wat je daarna doet.`,
-    en: (z: string) => `${z[0].toUpperCase()}${z.slice(1)} waxing in Amsterdam-Noord, for women only and by appointment. Find out how it works, how to prepare and what to do afterwards.`,
-    tr: (z: string) => `Amsterdam-Noord'da ${z} ağdası; yalnızca kadınlara ve randevuyla. Nasıl yapıldığını, nasıl hazırlanacağını ve sonrasında ne yapacağını oku.`,
+    nl: (z: string) => `${z[0].toUpperCase()}${z.slice(1)} waxen in Amsterdam, uitsluitend voor vrouwen en op afspraak. Lees hoe het gaat, hoe je je voorbereidt en wat je daarna doet.`,
+    en: (z: string) => `${z[0].toUpperCase()}${z.slice(1)} waxing in Amsterdam, for women only and by appointment. Find out how it works, how to prepare and what to do afterwards.`,
+    tr: (z: string) => `Amsterdam'da ${z} ağdası; yalnızca kadınlara ve randevuyla. Nasıl yapıldığını, nasıl hazırlanacağını ve sonrasında ne yapacağını oku.`,
   },
   lead: {
     nl: (z: string) => `Verzorgde, gladde ${z} — rustig gewaxt, met aandacht voor je huid. Bij Glow by Dilek in Amsterdam, uitsluitend voor vrouwen.`,
