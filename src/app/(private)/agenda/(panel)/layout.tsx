@@ -77,7 +77,8 @@ export default async function AgendaLayout({ children }: { children: ReactNode }
     { href: "/agenda/kalender", label: "Kalender", icon: "calendar" },
     { href: "/agenda/afspraak/nieuw", label: "Nieuw", icon: "plus" },
     { href: "/agenda/aanvragen", label: "Aanvragen", icon: "requests", badge: pending },
-    { href: "/agenda/klanten", label: "Klanten", icon: "users" },
+    // Messages (website form + hello@ mailbox) are daily work, so they get a tab; Klanten stays in the menu.
+    { href: "/agenda/berichten", label: "Berichten", icon: "messages", badge: unread },
   ];
   const tabs = allTabs.filter((t) => allowed(t.href)).map((t) => ({ ...t, label: pt(lang, `tab:${t.href}`, pt(lang, t.href, t.label)) }));
   return (
