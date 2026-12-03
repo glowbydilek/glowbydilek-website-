@@ -25,6 +25,7 @@ import { audit } from "../db/audit";
 import { blocks, dateOverrides, inquiries, overrideIntervals, weeklyHours } from "../db/schema";
 import { setSetting, type BookingSettings } from "../db/settings";
 import { deliverSoon } from "../notifications/deliver";
+import { forgetMailboxData, replyToInquiry, syncMailbox } from "../mail/mailbox";
 import { resend } from "../notifications/outbox";
 import { hhmmToMinutes, isLocalDate, localToUtc } from "../time";
 import { parseEuroToCents } from "../finance/money";
@@ -368,6 +369,7 @@ export async function inquiryAction(f: FormData) {
   const db = getDb();
   if (status === "delete") {
     await db.delete(inquiries).where(eq(inquiries.id, id));
+    await forgetMailboxData(db, id);
     await audit(db, { userId: s.user.id, action: "inquiry.deleted", entityId: id });
     refresh();
     redirect("/agenda/berichten");
@@ -376,6 +378,34 @@ export async function inquiryAction(f: FormData) {
     await db.update(inquiries).set({ status, readAt: status === "new" ? null : new Date() }).where(eq(inquiries.id, id));
   }
   refresh();
+}
+
+/** Fetches new emails from the business mailbox now. */
+export async function fetchMailAction() {
+  await assertCan("agenda.manage");
+  const r = await syncMailbox(getDb());
+  refresh();
+  redirect(r.error ? "/agenda/berichten?mail=fout" : `/agenda/berichten?mail=${r.imported}`);
+}
+
+/** Sends Dilek's answer from hello@ and keeps a copy with the message. */
+export async function replyInquiryAction(f: FormData) {
+  const s = await assertCan("agenda.manage");
+  const id = Number(f.get("id"));
+  const text = String(f.get("reply") ?? "").trim();
+  if (!id) redirect("/agenda/berichten");
+  if (!text) redirect(`/agenda/berichten/${id}?antwoord=leeg`);
+  const db = getDb();
+  let ok = true;
+  try {
+    await replyToInquiry(db, id, text.slice(0, 8000));
+    await audit(db, { userId: s.user.id, action: "inquiry.replied", entityId: id });
+  } catch (err) {
+    ok = false;
+    console.error("[agenda] reply failed:", err instanceof Error ? err.message.slice(0, 160) : err);
+  }
+  refresh();
+  redirect(`/agenda/berichten/${id}?antwoord=${ok ? "ok" : "fout"}`);
 }
 
 export async function resendEmailAction(f: FormData) {
