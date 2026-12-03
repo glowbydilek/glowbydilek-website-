@@ -6,6 +6,7 @@ import type { DB } from "../db/client";
 import { purgeExpiredLimits } from "../db/limits";
 import { cronRuns } from "../db/schema";
 import { mailConfigured, sendMail } from "../mail/send";
+import { syncMailbox } from "../mail/mailbox";
 import { processOutbox, type Sender } from "./outbox";
 import { deliverPushes, releaseStuck, syncNotifications } from "../notify/service";
 
@@ -29,6 +30,8 @@ export async function cronTick(db: DB) {
     await purgeExpiredLimits(db);
     await purgeAuthData(db);
     await purgeExpiredConsultations(db);
+    // Business mailbox → Agenda › Berichten (never blocks the rest of the tick).
+    await Promise.race([syncMailbox(db), new Promise((r) => setTimeout(r, 25_000))]);
     // Agenda notifications: catch up with the source tables, then push (never blocks email delivery).
     try {
       await releaseStuck(db);
