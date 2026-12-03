@@ -99,7 +99,7 @@ export default async function MeldingenPage({ searchParams }: { searchParams: Pr
                     <span className="flex flex-wrap items-center gap-2">
                       {!r.readAt && <span aria-label={t("Ongelezen")} className="h-2 w-2 rounded-full bg-accent-deep" />}
                       <span className={r.readAt ? "" : "font-semibold"}>{t(r.title)}</span>
-                      <Badge tone="neutral">{CAT_LABEL[r.category] ?? r.category}</Badge>
+                      <Badge tone="neutral">{t(CAT_LABEL[r.category] ?? r.category)}</Badge>
                       {r.actionable && open && <Badge tone="pending">{t("Actie nodig")}</Badge>}
                       {r.state === "resolved" && <Badge tone="confirmed">{t("Afgehandeld")}</Badge>}
                       {r.state === "dismissed" && <Badge tone="done">{t("Weggezet")}</Badge>}
@@ -123,7 +123,7 @@ export default async function MeldingenPage({ searchParams }: { searchParams: Pr
             })}
           </ul>
         ) : (
-          <p className="py-4 text-sm text-muted">{filter === "actie" ? "Geen openstaande acties." : "Geen meldingen in deze lijst."}</p>
+          <p className="py-4 text-sm text-muted">{t(filter === "actie" ? "Geen openstaande acties." : "Geen meldingen in deze lijst.")}</p>
         )}
       </Card>
 
