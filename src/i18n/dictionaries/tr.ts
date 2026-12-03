@@ -73,7 +73,7 @@ export const tr: Dictionary = {
     aftercare: "Bakım sonrası",
     faq: "Sık sorulan sorular",
     reviews: "Yorumlar",
-    noord: "Amsterdam-Noord",
+    noord: "Amsterdam",
     blog: "Blog",
     categories: "Kategoriye göre bakımlar",
     allTreatments: "Tüm bakımlar",
