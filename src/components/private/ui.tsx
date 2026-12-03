@@ -107,7 +107,7 @@ export function Card({ children, className = "", title, actions }: { children: R
     <section className={`min-w-0 rounded-2xl border border-line bg-white p-4 shadow-sm sm:p-6 ${className}`}>
       {(title || actions) && (
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          {title && <h2 className="font-serif text-2xl text-ink">{tn(title)}</h2>}
+          {title && <h2 className="font-serif text-xl text-ink sm:text-2xl">{tn(title)}</h2>}
           {actions}
         </div>
       )}
@@ -147,9 +147,9 @@ export function Badge({ children, tone = "neutral" }: { children: ReactNode; ton
 export function PageHeader({ title, subtitle, actions }: { title: string; subtitle?: string; actions?: ReactNode }) {
   const tn = useTn();
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <div className="mb-5 flex flex-wrap items-end justify-between gap-3 sm:mb-6 sm:gap-4">
       <div>
-        <h1 className="font-serif text-3xl leading-tight text-ink sm:text-4xl">{tn(title)}</h1>
+        <h1 className="font-serif text-[1.75rem] leading-tight text-ink sm:text-4xl">{tn(title)}</h1>
         {subtitle && <p className="mt-1 max-w-2xl text-sm text-muted">{tn(subtitle)}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
@@ -157,14 +157,14 @@ export function PageHeader({ title, subtitle, actions }: { title: string; subtit
   );
 }
 
-/** Key figure (finance, CRM metrics). */
+/** Key figure (finance, CRM metrics). On a phone a compact row (label left, figure right); larger tile from tablet up. */
 export function Stat({ label, value, hint }: { label: string; value: ReactNode; hint?: ReactNode }) {
   const tn = useTn();
   return (
-    <div className="min-w-0 rounded-2xl border border-line bg-white p-4">
-      <p className="text-xs uppercase tracking-[0.12em] text-muted">{tn(label)}</p>
-      <p className="mt-1 break-words font-serif text-[1.7rem] leading-tight text-ink">{value}</p>
-      {hint && <p className="mt-1 text-xs text-muted">{tn(hint)}</p>}
+    <div className="flex min-w-0 items-center justify-between gap-3 rounded-xl border border-line bg-white px-4 py-2.5 sm:block sm:rounded-2xl sm:p-4">
+      <p className="text-sm text-muted sm:text-xs sm:uppercase sm:tracking-[0.12em]">{tn(label)}</p>
+      <p className="shrink-0 break-words text-right font-serif text-xl leading-tight text-ink sm:mt-1 sm:text-left sm:text-[1.7rem]">{value}</p>
+      {hint && <p className="mt-1 hidden text-xs text-muted sm:block">{tn(hint)}</p>}
     </div>
   );
 }
