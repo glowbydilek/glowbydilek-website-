@@ -47,8 +47,8 @@ export function ContactPage({ locale }: { locale: Locale }) {
                 <h3 className="mt-4 font-serif text-2xl text-ink">{t.locationTitle}</h3>
                 <p className="mt-2 leading-relaxed text-ink-soft">{dict.common.location}</p>
                 <p className="mt-2 leading-relaxed text-ink-soft">{dict.common.homeVisit}</p>
-                <a href={`${href(locale, "booking")}?plaats=thuis`} className="mt-2 inline-block font-medium text-accent-deep underline underline-offset-4">
-                  {locale === "tr" ? "Evde randevu iste" : locale === "en" ? "Request a home visit" : "Afspraak aan huis aanvragen"}
+                <a href={`${href(locale, "booking")}?plaats=adres`} className="mt-2 inline-block font-medium text-accent-deep underline underline-offset-4">
+                  {locale === "tr" ? "Evde randevu iste" : locale === "en" ? "Request a visit at your address" : "Afspraak op je eigen adres aanvragen"}
                 </a>
                 <h3 className="mt-6 font-serif text-2xl text-ink">{t.hoursTitle}</h3>
                 <p className="mt-2 leading-relaxed text-ink-soft">{t.hoursBody}</p>
