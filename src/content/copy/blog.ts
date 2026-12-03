@@ -229,7 +229,7 @@ const posts: Record<PostId, Record<Locale, ArticleCopy>> = {
     nl: {
       seoTitle: "Bikinilijn of Hollywood (full Brazilian)?",
       seoDescription:
-        "Bikinilijn of full Brazilian (Hollywood) waxen? Lees het verschil, wat bij jou past en hoe je je voorbereidt. Uitleg van Glow by Dilek in Amsterdam-Noord.",
+        "Bikinilijn of full Brazilian (Hollywood) waxen? Lees het verschil, wat bij jou past en hoe je je voorbereidt. Uitleg van Glow by Dilek in Amsterdam.",
       hero: {
         eyebrow: "Blog · Intiem waxen",
         title: "Bikinilijn of full Brazilian:",
@@ -286,7 +286,7 @@ const posts: Record<PostId, Record<Locale, ArticleCopy>> = {
     en: {
       seoTitle: "Bikini line or full Brazilian (Hollywood)?",
       seoDescription:
-        "Bikini line or full Brazilian (Hollywood) wax? Learn the difference, which one suits you and how to prepare. A guide by Glow by Dilek in Amsterdam-Noord.",
+        "Bikini line or full Brazilian (Hollywood) wax? Learn the difference, which one suits you and how to prepare. A guide by Glow by Dilek in Amsterdam.",
       hero: {
         eyebrow: "Blog · Intimate waxing",
         title: "Bikini line or full Brazilian:",
@@ -342,7 +342,7 @@ const posts: Record<PostId, Record<Locale, ArticleCopy>> = {
     tr: {
       seoTitle: "Bikini çizgisi mi full Brazilian (Hollywood) mı?",
       seoDescription:
-        "Bikini çizgisi mi, full Brazilian (Hollywood) ağdası mı? Farkı, sana hangisinin uygun olduğunu ve nasıl hazırlanacağını oku. Amsterdam-Noord'dan Glow by Dilek.",
+        "Bikini çizgisi mi, full Brazilian (Hollywood) ağdası mı? Farkı, sana hangisinin uygun olduğunu ve nasıl hazırlanacağını oku. Amsterdam'dan Glow by Dilek.",
       hero: {
         eyebrow: "Blog · İntim ağda",
         title: "Bikini çizgisi mi full Brazilian mı:",
@@ -786,7 +786,7 @@ const posts: Record<PostId, Record<Locale, ArticleCopy>> = {
   "waxing-or-harsen": {
     nl: {
       seoTitle: "Waxen of harsen: is er een verschil?",
-      seoDescription: "Waxen of harsen: twee woorden voor hetzelfde? Lees wat het betekent, hoe lang het resultaat blijft en hoe je je voorbereidt. Glow by Dilek, Amsterdam-Noord.",
+      seoDescription: "Waxen of harsen: twee woorden voor hetzelfde? Lees wat het betekent, hoe lang het resultaat blijft en hoe je je voorbereidt. Glow by Dilek, Amsterdam.",
       hero: {
         eyebrow: "Blog · Waxen",
         title: "Waxen of harsen:",
@@ -833,7 +833,7 @@ const posts: Record<PostId, Record<Locale, ArticleCopy>> = {
     },
     en: {
       seoTitle: "Waxen or harsen: what do the Dutch words mean?",
-      seoDescription: "Waxen or harsen? Both Dutch words mean hair removal with wax. Learn how long results last and how to prepare. Glow by Dilek, women-only, Amsterdam-Noord.",
+      seoDescription: "Waxen or harsen? Both Dutch words mean hair removal with wax. Learn how long results last and how to prepare. Glow by Dilek, women-only, Amsterdam.",
       hero: {
         eyebrow: "Blog · Waxing",
         title: "Waxen or harsen:",
@@ -880,7 +880,7 @@ const posts: Record<PostId, Record<Locale, ArticleCopy>> = {
     },
     tr: {
       seoTitle: "Waxen mi harsen mi: fark var mı?",
-      seoDescription: "Hollanda'da waxen ve harsen aynı anlama gelir: ağdayla tüy alma. Sonucun ne kadar kaldığını ve nasıl hazırlanacağını oku. Amsterdam-Noord'dan Glow by Dilek.",
+      seoDescription: "Hollanda'da waxen ve harsen aynı anlama gelir: ağdayla tüy alma. Sonucun ne kadar kaldığını ve nasıl hazırlanacağını oku. Amsterdam'dan Glow by Dilek.",
       hero: {
         eyebrow: "Blog · Ağda",
         title: "Waxen mi harsen mi:",
@@ -979,7 +979,7 @@ const posts: Record<PostId, Record<Locale, ArticleCopy>> = {
     },
     en: {
       seoTitle: "Leg waxing: lower legs, upper legs or full legs?",
-      seoDescription: "Lower legs, upper legs or full legs? Learn the difference, how to prepare and how to care for your skin afterwards. Women-only leg waxing in Amsterdam-Noord.",
+      seoDescription: "Lower legs, upper legs or full legs? Learn the difference, how to prepare and how to care for your skin afterwards. Women-only leg waxing in Amsterdam.",
       hero: {
         eyebrow: "Blog · Leg waxing",
         title: "Lower legs, upper legs",
@@ -1073,7 +1073,7 @@ const posts: Record<PostId, Record<Locale, ArticleCopy>> = {
   "arm-back-waxing": {
     nl: {
       seoTitle: "Armen en rug waxen voor vrouwen: zo werkt het",
-      seoDescription: "Onderarmen, bovenarmen, hele armen of rug laten waxen? Lees wat er gebeurt, hoe je je voorbereidt en wat je daarna doet. Alleen voor vrouwen, Amsterdam-Noord.",
+      seoDescription: "Onderarmen, bovenarmen, hele armen of rug laten waxen? Lees wat er gebeurt, hoe je je voorbereidt en wat je daarna doet. Alleen voor vrouwen, Amsterdam.",
       hero: {
         eyebrow: "Blog · Armen en rug",
         title: "Armen en rug waxen",
@@ -1122,7 +1122,7 @@ const posts: Record<PostId, Record<Locale, ArticleCopy>> = {
     },
     en: {
       seoTitle: "Arm and back waxing for women: how it works",
-      seoDescription: "Forearms, upper arms, full arms or back waxing? Learn what happens, how to prepare and what to do afterwards. Women-only waxing in Amsterdam-Noord.",
+      seoDescription: "Forearms, upper arms, full arms or back waxing? Learn what happens, how to prepare and what to do afterwards. Women-only waxing in Amsterdam.",
       hero: {
         eyebrow: "Blog · Arms and back",
         title: "Arm and back waxing",
@@ -1171,7 +1171,7 @@ const posts: Record<PostId, Record<Locale, ArticleCopy>> = {
     },
     tr: {
       seoTitle: "Kadınlar için kol ve sırt ağdası: nasıl yapılır",
-      seoDescription: "Ön kol, üst kol, tüm kol ya da sırt ağdası? Ne yapıldığını, nasıl hazırlanacağını ve sonrasında ne yapacağını oku. Amsterdam-Noord'da kadınlara özel.",
+      seoDescription: "Ön kol, üst kol, tüm kol ya da sırt ağdası? Ne yapıldığını, nasıl hazırlanacağını ve sonrasında ne yapacağını oku. Amsterdam'da kadınlara özel.",
       hero: {
         eyebrow: "Blog · Kol ve sırt",
         title: "Kadınlar için",
@@ -1216,7 +1216,7 @@ const posts: Record<PostId, Record<Locale, ArticleCopy>> = {
   "facial-and-head-massage": {
     nl: {
       seoTitle: "Gezichtsmassage en hoofdmassage: zo werkt het",
-      seoDescription: "Wat is een gezichtsmassage of hoofdmassage en wat kun je verwachten? Lees hoe de afspraak verloopt en wat je vooraf bespreekt. Alleen voor vrouwen, Amsterdam-Noord.",
+      seoDescription: "Wat is een gezichtsmassage of hoofdmassage en wat kun je verwachten? Lees hoe de afspraak verloopt en wat je vooraf bespreekt. Alleen voor vrouwen, Amsterdam.",
       hero: {
         eyebrow: "Blog · Massage",
         title: "Gezichtsmassage en hoofdmassage:",
@@ -1261,7 +1261,7 @@ const posts: Record<PostId, Record<Locale, ArticleCopy>> = {
     },
     en: {
       seoTitle: "Facial massage and head massage: what to expect",
-      seoDescription: "What is a facial massage or head massage and what can you expect? Read how the appointment goes and what you discuss beforehand. Women only, Amsterdam-Noord.",
+      seoDescription: "What is a facial massage or head massage and what can you expect? Read how the appointment goes and what you discuss beforehand. Women only, Amsterdam.",
       hero: {
         eyebrow: "Blog · Massage",
         title: "Facial and head massage:",
@@ -1306,7 +1306,7 @@ const posts: Record<PostId, Record<Locale, ArticleCopy>> = {
     },
     tr: {
       seoTitle: "Yüz masajı ve baş masajı: neler beklemelisin?",
-      seoDescription: "Yüz masajı ya da baş masajı nedir, neler beklemelisin? Randevunun nasıl geçtiğini ve önceden neleri konuştuğunu oku. Kadınlara özel, Amsterdam-Noord.",
+      seoDescription: "Yüz masajı ya da baş masajı nedir, neler beklemelisin? Randevunun nasıl geçtiğini ve önceden neleri konuştuğunu oku. Kadınlara özel, Amsterdam.",
       hero: {
         eyebrow: "Blog · Masaj",
         title: "Yüz ve baş masajı:",
@@ -1354,7 +1354,7 @@ const posts: Record<PostId, Record<Locale, ArticleCopy>> = {
   "deep-cleansing-facial-steps": {
     nl: {
       seoTitle: "Dieptereinigende gezichtsbehandeling: 10 stappen",
-      seoDescription: "Wat gebeurt er bij een dieptereinigende gezichtsbehandeling? De tien stappen, de voordelen en je voorbereiding. Alleen voor vrouwen, Amsterdam-Noord.",
+      seoDescription: "Wat gebeurt er bij een dieptereinigende gezichtsbehandeling? De tien stappen, de voordelen en je voorbereiding. Alleen voor vrouwen, Amsterdam.",
       hero: {
         eyebrow: "Blog · Gezichtsbehandeling",
         title: "Dieptereinigende gezichtsbehandeling:",
@@ -1406,7 +1406,7 @@ const posts: Record<PostId, Record<Locale, ArticleCopy>> = {
     },
     en: {
       seoTitle: "Deep cleansing facial: the 10 steps",
-      seoDescription: "What happens during a deep cleansing facial with steam? Read the ten steps, the benefits and how to prepare. Women-only beauty salon in Amsterdam-Noord.",
+      seoDescription: "What happens during a deep cleansing facial with steam? Read the ten steps, the benefits and how to prepare. Women-only beauty salon in Amsterdam.",
       hero: {
         eyebrow: "Blog · Facial",
         title: "Deep cleansing facial:",
@@ -1458,7 +1458,7 @@ const posts: Record<PostId, Record<Locale, ArticleCopy>> = {
     },
     tr: {
       seoTitle: "Derin temizleyici yüz bakımı: 10 adım",
-      seoDescription: "Buharlı derin temizleyici yüz bakımında neler yapılır? On adımı, faydalarını ve nasıl hazırlanacağını oku. Amsterdam-Noord'da kadınlara özel güzellik salonu.",
+      seoDescription: "Buharlı derin temizleyici yüz bakımında neler yapılır? On adımı, faydalarını ve nasıl hazırlanacağını oku. Amsterdam'da kadınlara özel güzellik salonu.",
       hero: {
         eyebrow: "Blog · Yüz bakımı",
         title: "Derin temizleyici yüz bakımı:",
