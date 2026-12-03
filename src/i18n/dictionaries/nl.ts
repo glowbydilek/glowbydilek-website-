@@ -103,7 +103,7 @@ export const nl = {
   common: {
     byAppointment: "Uitsluitend op afspraak",
     location: "Glow by Dilek zit in Amsterdam-Noord en werkt uitsluitend op afspraak. Het exacte adres deelt Dilek persoonlijk na bevestiging.",
-    homeVisit: "Waxen kan op afspraak ook op je eigen adres, in Amsterdam en omgeving. Kies bij je aanvraag ‘Op mijn eigen adres’.",
+    homeVisit: "Alle behandelingen (waxen, gezicht, massage en lichaam) kunnen op afspraak ook op je eigen adres, in Amsterdam en omgeving. Kies bij je aanvraag ‘Op mijn eigen adres’.",
     onRequest: "Op aanvraag",
     goodToKnow: "Goed om te weten",
     moodImage: "Sfeerbeeld",
