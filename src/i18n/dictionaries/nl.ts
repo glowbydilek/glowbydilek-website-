@@ -18,7 +18,7 @@ export const nl = {
       home: {
         title: "Glow by Dilek — Schoonheidssalon voor vrouwen in Amsterdam",
         description:
-          "Gezichtsbehandelingen, massages en waxen in Amsterdam-Noord, uitsluitend voor vrouwen. Persoonlijk en op afspraak; welkom uit heel Amsterdam en omgeving.",
+          "Gezichtsbehandelingen, massages en waxen in Amsterdam, uitsluitend voor vrouwen. Persoonlijk en op afspraak; welkom uit heel Amsterdam en omgeving.",
       },
       treatments: {
         title: "Waxen in Amsterdam, alleen voor vrouwen",
@@ -31,19 +31,19 @@ export const nl = {
           "Prijzen voor waxen, massage en gezichtsbehandelingen in Amsterdam, uitsluitend voor vrouwen: per behandeling het tarief en de duur, helder op een rij.",
       },
       about: {
-        title: "Over Dilek, voor vrouwen in Amsterdam-Noord",
+        title: "Over Dilek, voor vrouwen in Amsterdam",
         description:
           "Het verhaal en de werkwijze achter Glow by Dilek: persoonlijke schoonheidsbehandelingen en ontspanning, met rust, zorg en eerlijk advies.",
       },
       contact: {
-        title: "Contact en vragen, Amsterdam-Noord",
+        title: "Contact en vragen, Amsterdam",
         description:
           "Een vraag over een behandeling of een afspraak? Stuur een bericht via het formulier of mail naar hello@glowbydilek.nl. Dilek antwoordt persoonlijk.",
       },
       booking: {
-        title: "Afspraak maken in Amsterdam-Noord",
+        title: "Afspraak maken in Amsterdam",
         description:
-          "Maak online je afspraak bij Glow by Dilek in Amsterdam-Noord. Kies je behandeling en moment; Dilek bevestigt je afspraak persoonlijk. Alleen voor vrouwen.",
+          "Maak online je afspraak bij Glow by Dilek in Amsterdam. Kies je behandeling en moment; Dilek bevestigt je afspraak persoonlijk. Alleen voor vrouwen.",
       },
       reviews: {
         title: "Beoordelingen van klanten",
@@ -51,7 +51,7 @@ export const nl = {
       },
       blog: {
         title: "Blog: tips over waxen en huidverzorging",
-        description: "Praktische tips en eerlijke uitleg over waxen, voorbereiding en nazorg, van Glow by Dilek: schoonheidssalon voor vrouwen in Amsterdam-Noord.",
+        description: "Praktische tips en eerlijke uitleg over waxen, voorbereiding en nazorg, van Glow by Dilek: schoonheidssalon voor vrouwen in Amsterdam.",
       },
       privacy: {
         title: "Privacyverklaring",
@@ -102,7 +102,7 @@ export const nl = {
   },
   common: {
     byAppointment: "Uitsluitend op afspraak",
-    location: "Glow by Dilek zit in Amsterdam-Noord en werkt uitsluitend op afspraak. Het exacte adres deelt Dilek persoonlijk na bevestiging.",
+    location: "Glow by Dilek zit in Amsterdam en werkt uitsluitend op afspraak. Het exacte adres deelt Dilek persoonlijk na bevestiging.",
     homeVisit: "Alle behandelingen (waxen, gezicht, massage en lichaam) kunnen op afspraak ook op je eigen adres, in Amsterdam en omgeving. Kies bij je aanvraag ‘Op mijn eigen adres’.",
     onRequest: "Op aanvraag",
     goodToKnow: "Goed om te weten",
@@ -240,7 +240,7 @@ export const nl = {
       },
       {
         q: "Waar vinden de behandelingen plaats?",
-        a: "Glow by Dilek zit in Amsterdam-Noord en werkt uitsluitend op afspraak. Het exacte adres deelt Dilek persoonlijk na bevestiging.",
+        a: "Glow by Dilek zit in Amsterdam en werkt uitsluitend op afspraak. Het exacte adres deelt Dilek persoonlijk na bevestiging.",
       },
       {
         q: "Is Glow by Dilek alleen voor vrouwen?",
