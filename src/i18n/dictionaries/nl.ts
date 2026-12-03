@@ -74,7 +74,7 @@ export const nl = {
     aftercare: "Nazorg",
     faq: "Veelgestelde vragen",
     reviews: "Beoordelingen",
-    noord: "Amsterdam-Noord",
+    noord: "Amsterdam",
     blog: "Blog",
     categories: "Behandelingen per categorie",
     allTreatments: "Alle behandelingen",
