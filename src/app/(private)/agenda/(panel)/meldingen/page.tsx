@@ -13,12 +13,12 @@ import { makeT } from "@/lib/private/panelT";
 
 export const metadata = { title: "Meldingen" };
 
+// Two simple lists: what still needs you, and everything (history). Older links with other filters keep working.
 const FILTERS: { key: Filter; label: string }[] = [
   { key: "actie", label: "Actie nodig" },
-  { key: "ongelezen", label: "Ongelezen" },
-  { key: "afgehandeld", label: "Afgehandeld" },
   { key: "alle", label: "Alles" },
 ];
+const ALL_FILTERS: Filter[] = ["actie", "ongelezen", "afgehandeld", "alle"];
 const CATS: { key: Category; label: string }[] = [
   { key: "afspraak", label: "Afspraken" },
   { key: "bericht", label: "Berichten" },
@@ -34,7 +34,7 @@ export default async function MeldingenPage({ searchParams }: { searchParams: Pr
   const t = makeT(lang);
   const loc = lang === "tr" ? "tr" : "nl";
   const sp = await searchParams;
-  const filter = (FILTERS.find((f) => f.key === sp.f)?.key ?? "actie") as Filter;
+  const filter = (ALL_FILTERS.find((f) => f === sp.f) ?? "actie") as Filter;
   const cat = CATS.find((c) => c.key === sp.c)?.key;
   const db = getDb();
   await syncNotifications(db);
@@ -72,18 +72,12 @@ export default async function MeldingenPage({ searchParams }: { searchParams: Pr
         }
       />
 
-      <nav aria-label={t("Filter")} className="mb-3 flex flex-wrap gap-2">
+      <nav aria-label={t("Filter")} className="mb-5 flex flex-wrap gap-2">
         {FILTERS.map((f) => (
-          <Link key={f.key} href={href(f.key, cat)} aria-current={filter === f.key ? "page" : undefined} className={chip(filter === f.key)}>
+          <Link key={f.key} href={href(f.key)} aria-current={filter === f.key ? "page" : undefined} className={chip(filter === f.key)}>
             {t(f.label)}
-            {f.key === "actie" && pending ? ` (${pending})` : f.key === "ongelezen" && unread ? ` (${unread})` : ""}
+            {f.key === "actie" && pending ? ` (${pending})` : ""}
           </Link>
-        ))}
-      </nav>
-      <nav aria-label={t("Soort")} className="mb-5 flex flex-wrap gap-2 text-sm">
-        <Link href={href(filter)} className={chip(!cat)}>{t("Alle soorten")}</Link>
-        {CATS.map((c) => (
-          <Link key={c.key} href={href(filter, c.key)} className={chip(cat === c.key)}>{t(c.label)}</Link>
         ))}
       </nav>
 
@@ -127,7 +121,13 @@ export default async function MeldingenPage({ searchParams }: { searchParams: Pr
         )}
       </Card>
 
-      <div className="mt-6 grid gap-5 lg:grid-cols-2">
+      {/* Phone setup is needed once: folded away so the list above stays the focus. */}
+      <details className="mt-6 rounded-2xl border border-line bg-white" open={devices.length === 0}>
+        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between px-4 text-sm font-medium [&::-webkit-details-marker]:hidden">
+          {t("Meldingen op je telefoon")}
+          <span className="text-muted" aria-hidden="true">›</span>
+        </summary>
+      <div className="grid gap-5 p-4 pt-0 lg:grid-cols-2">
         <Card title={t("Meldingen op je telefoon")}>
           <p className="mb-3 text-sm text-muted">
             {t("Krijg direct een melding bij een nieuwe afspraakaanvraag, een bericht van een klant of een probleem met een factuur — ook als de Agenda dicht is. Het getal op het app-icoon is het aantal acties dat nog op je wacht. Op het vergrendelscherm staan nooit namen, gezondheidsgegevens of bedragen.")}
@@ -157,6 +157,7 @@ export default async function MeldingenPage({ searchParams }: { searchParams: Pr
           )}
         </Card>
       </div>
+      </details>
     </>
   );
 }

@@ -4,6 +4,8 @@ import { dayLabel } from "@/components/private/agenda/format";
 import { Card, LinkButton, Notice, PageHeader } from "@/components/private/ui";
 import { listPending, listRange } from "@/lib/booking/service";
 import { getDb } from "@/lib/db/client";
+import { inquiries } from "@/lib/db/schema";
+import { eq, sql } from "drizzle-orm";
 import { outboxCounts } from "@/lib/notifications/outbox";
 import { addDays, localToUtc, todayLocal } from "@/lib/time";
 import { getPanelLang } from "@/lib/private/panelLangServer";
@@ -16,12 +18,14 @@ export default async function Today() {
   const tr = lang === "tr";
   const today = todayLocal();
   const tomorrow = addDays(today, 1);
-  const [todayItems, tomorrowItems, pending, mail] = await Promise.all([
+  const [todayItems, tomorrowItems, pending, mail, [msg]] = await Promise.all([
     listRange(db, today, today, ["confirmed", "proposed", "completed", "no_show"]),
     listRange(db, tomorrow, tomorrow, ["confirmed", "proposed"]),
     listPending(db),
     outboxCounts(db),
+    db.select({ n: sql<number>`count(*)` }).from(inquiries).where(eq(inquiries.status, "new")),
   ]);
+  const newMessages = Number(msg?.n ?? 0);
   return (
     <>
       <PageHeader
@@ -46,6 +50,14 @@ export default async function Today() {
           <Link href="/agenda/aanvragen" className="flex items-center justify-between rounded-2xl border border-accent/60 bg-[#fbf3e4] px-4 py-3 text-[#5a4320]">
             <span>
               <strong>{pending.length}</strong> {tr ? "talep yanıtını bekliyor" : pending.length === 1 ? "aanvraag wacht op je reactie" : "aanvragen wachten op je reactie"}
+            </span>
+            <span aria-hidden="true">›</span>
+          </Link>
+        )}
+        {newMessages > 0 && (
+          <Link href="/agenda/berichten" className="flex items-center justify-between rounded-2xl border border-line bg-white px-4 py-3 text-ink">
+            <span>
+              <strong>{newMessages}</strong> {tr ? "yeni mesaj (site veya e-posta)" : newMessages === 1 ? "nieuw bericht (website of e-mail)" : "nieuwe berichten (website of e-mail)"}
             </span>
             <span aria-hidden="true">›</span>
           </Link>
