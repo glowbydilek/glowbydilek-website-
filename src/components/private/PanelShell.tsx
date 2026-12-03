@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { PanelMonogram } from "./PanelMonogram";
 import { logoutAction } from "@/lib/private/authActions";
 import { PanelIcon } from "./PanelIcon";
@@ -20,7 +20,6 @@ const BACK_PARENT: [RegExp, string][] = [
   [/^\/agenda\/berichten\/.+$/, "/agenda/berichten"],
   [/^\/agenda\/intake\/.+$/, "/agenda/intake"],
   [/^\/agenda\/afspraak\/.+$/, "/agenda/kalender"],
-  [/^\/agenda\/meldingen$/, "/agenda"],
   [/^\/admin\/paginas\/.+$/, "/admin/paginas"],
   [/^\/admin\/(.+)\/.+$/, "/admin/$1"],
 ];
@@ -59,7 +58,25 @@ export function PanelShell({
 }) {
   const pathname = usePathname();
   const router = useRouter();
-  const [open, setOpen] = useState(false);
+  // The menu belongs to the screen it was opened on: any navigation (a menu item, the bell,
+  // a bottom tab, a notification) closes it, so it can never stay over the next screen.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
+  const setOpen = (v: boolean | ((o: boolean) => boolean)) => setOpenOn((typeof v === "function" ? v(open) : v) ? pathname : null);
+  // Screens visited inside the app, so "Back" returns to the previous screen when there is one.
+  const visits = useRef(0);
+  useEffect(() => {
+    visits.current += 1;
+  }, [pathname]);
+  // While the menu is open the page behind it does not scroll.
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [open]);
   // While typing (on-screen keyboard open) the bottom tab bar steps aside, so it
   // never covers a field or a Save button on iPhone.
   const [typing, setTyping] = useState(false);
@@ -81,7 +98,7 @@ export function PanelShell({
   const back = backTarget(pathname);
   const goBack = () => {
     // In-app history first (returns to Today, Calendar or wherever the user came from); otherwise the parent list.
-    if (typeof window !== "undefined" && window.history.length > 1 && document.referrer.startsWith(window.location.origin)) router.back();
+    if (visits.current > 1) router.back();
     else if (back) router.push(back);
   };
   const t = (k: string) => pt(lang, k);
@@ -182,9 +199,9 @@ export function PanelShell({
             <PanelMonogram className="h-8 w-8" />
             <span className="font-serif text-lg text-ink">{area === "admin" ? "Admin" : lang === "tr" ? "Ajanda" : "Agenda"}</span>
           </Link>
-          <div className="ml-auto mr-1">{langSwitch(true)}</div>
+          <div className="ml-auto" />
           {alerts && (
-            <Link href={alerts.href} aria-label={alerts.count ? `${alerts.label}: ${alerts.count}` : alerts.label} className="relative flex h-11 w-11 items-center justify-center rounded-full text-ink">
+            <Link href={alerts.href} onClick={() => setOpen(false)} aria-label={alerts.count ? `${alerts.label}: ${alerts.count}` : alerts.label} className="relative flex h-11 w-11 items-center justify-center rounded-full text-ink">
               <PanelIcon name="bell" className="h-6 w-6" />
               {alerts.count ? <span className="absolute right-0.5 top-1 min-w-5 rounded-full bg-accent px-1 text-center text-[0.65rem] font-semibold text-ink">{alerts.count}</span> : null}
             </Link>
@@ -202,7 +219,7 @@ export function PanelShell({
         {open && (
           <div id="panel-menu" className="fixed inset-x-0 bottom-0 top-[calc(3.5rem+env(safe-area-inset-top)+1px)] z-30 overflow-y-auto bg-white p-4 lg:hidden">
             <nav aria-label={title}>{links}</nav>
-            <div className="mt-4">{footer}</div>
+            <div className="mt-4 pb-[env(safe-area-inset-bottom)]">{footer}</div>
           </div>
         )}
 
@@ -241,8 +258,8 @@ export function PanelShell({
         {tabs && (
           <nav
             aria-label={t("quickMenu")}
-            aria-hidden={typing || undefined}
-            className={`fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/97 pb-[env(safe-area-inset-bottom)] backdrop-blur motion-safe:transition-transform motion-safe:duration-200 lg:hidden ${typing ? "pointer-events-none translate-y-full" : ""}`}
+            aria-hidden={typing || open || undefined}
+            className={`fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/97 pb-[env(safe-area-inset-bottom)] backdrop-blur motion-safe:transition-transform motion-safe:duration-200 lg:hidden ${typing || open ? "pointer-events-none translate-y-full" : ""}`}
           >
             <ul className="grid" style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
               {tabs.map((t) => (
