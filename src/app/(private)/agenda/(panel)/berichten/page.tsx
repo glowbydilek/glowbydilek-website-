@@ -6,7 +6,7 @@ import { getDb } from "@/lib/db/client";
 import { inquiries } from "@/lib/db/schema";
 import { formatLocal } from "@/lib/time";
 import { panelT } from "@/lib/private/panelLangServer";
-import { mailboxConfigured, mailboxState, syncMailbox } from "@/lib/mail/mailbox";
+import { mailboxConfigured, mailboxState, syncMailboxIfStale } from "@/lib/mail/mailbox";
 import { fetchMailAction } from "@/lib/private/agendaActions";
 
 export const metadata = { title: "Berichten" };
@@ -25,9 +25,7 @@ export default async function Inbox({ searchParams }: { searchParams: Promise<Re
   const db = getDb();
   const mailOn = mailboxConfigured();
   // Pick up new emails while the page opens (max a few seconds; the cron job also does this).
-  const before = mailOn ? await mailboxState(db) : null;
-  const recent = before?.lastRunAt ? Date.now() - new Date(before.lastRunAt).getTime() < 60_000 : false;
-  if (mailOn && !sp.mail && !recent) await Promise.race([syncMailbox(db), new Promise((r) => setTimeout(r, 6000))]);
+  if (mailOn && !sp.mail) await Promise.race([syncMailboxIfStale(db), new Promise((r) => setTimeout(r, 6000))]);
   const mbox = mailOn ? await mailboxState(db) : null;
   const rows = await db.select().from(inquiries).where(all ? undefined : ne(inquiries.status, "closed")).orderBy(desc(inquiries.createdAt)).limit(200);
   return (
