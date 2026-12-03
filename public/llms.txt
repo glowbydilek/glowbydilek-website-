@@ -1,8 +1,8 @@
 # Glow by Dilek
 
-> Glow by Dilek is a ladies-only beauty salon in Amsterdam-Noord, Amsterdam (Dutch: "uitsluitend voor vrouwen, op afspraak"), run by Dilek, a qualified beauty specialist (level 3). Treatments are for women only and by appointment only: facials (deep cleansing facial with steam, eyebrow and eyelash tinting), relaxing massages, body wrap and waxing (face incl. cheeks, jawline and neck; body incl. arms, legs, belly, chest, décolletage, back and buttocks; bikini and intimate, including Hollywood wax, also called full Brazilian). Clients from all over Amsterdam and from Amstelveen, Diemen, Zaandam and Haarlem are also welcome. On request, Dilek can also come to the client's own address. The website is in Dutch, with English and Turkish versions.
+> Glow by Dilek is a ladies-only beauty salon in Amsterdam-Noord, Amsterdam (Dutch: "uitsluitend voor vrouwen, op afspraak"), run by Dilek, a qualified beauty specialist (level 3). Treatments are for women only and by appointment only: facials (deep cleansing facial with steam, eyebrow and eyelash tinting), relaxing massages, body wrap and waxing (face incl. cheeks, jawline and neck; body incl. arms, legs, belly, chest, décolletage, back and buttocks; bikini and intimate, including Hollywood wax, also called full Brazilian). Clients from all over Amsterdam and from Amstelveen, Diemen, Zaandam and Haarlem are also welcome. Every treatment can also be done at the client's own address in Amsterdam and the surrounding area, by appointment. Dilek is also a qualified make-up artist: bridal make-up (with a trial), henna night (kına) and occasion make-up for Dutch, Turkish and Moroccan weddings, on location anywhere in the Netherlands; weekend weddings are booked at least three days ahead. The website is in Dutch, with English and Turkish versions.
 
-Appointments are requested online. The visitor chooses one or more treatments and a preferred moment, receives an automatic receipt, and Dilek confirms the appointment personally by email. A request is not yet a confirmed appointment. The salon is in Amsterdam-Noord; the exact address is shared personally after confirmation. Prices and durations are listed on the prices page (https://glowbydilek.nl/prijzen). Contact: hello@glowbydilek.nl.
+Appointments are requested online. The visitor chooses one or more treatments and a preferred moment, receives an automatic receipt, and Dilek confirms the appointment personally by email. A request is not yet a confirmed appointment. The salon is in Amsterdam-Noord; the exact address is shared personally after confirmation. Prices and durations are listed on the prices page (https://glowbydilek.nl/prijzen). Contact: hello@glowbydilek.nl, +31 20 550 0400.
 
 ## Main pages (Dutch)
 
@@ -17,6 +17,7 @@ Appointments are requested online. The visitor chooses one or more treatments an
 - [About Dilek](https://glowbydilek.nl/over-dilek)
 - [Reviews](https://glowbydilek.nl/beoordelingen)
 - [Contact](https://glowbydilek.nl/contact)
+- [Bridal and occasion make-up](https://glowbydilek.nl/make-up-en-bruidsvisagie): bridal make-up with trial, henna night (kına), mothers, bridesmaids and guests, engagement and nikah make-up; on location throughout the Netherlands
 - [Beauty salon in Amsterdam-Noord](https://glowbydilek.nl/schoonheidssalon-amsterdam-noord): the women-only salon in Amsterdam-Noord, and visits on request
 - [Blog](https://glowbydilek.nl/blog): [bikini line or full Brazilian (Hollywood)](https://glowbydilek.nl/blog/verschil-brazilian-hollywood-bikinilijn), [eyebrow waxing or plucking](https://glowbydilek.nl/blog/wenkbrauwen-waxen-of-epileren), [first time waxing](https://glowbydilek.nl/blog/voor-het-eerst-waxen), [waxen or harsen](https://glowbydilek.nl/blog/waxen-of-harsen), [leg waxing](https://glowbydilek.nl/blog/benen-waxen-onderbenen-bovenbenen), [arm and back waxing](https://glowbydilek.nl/blog/armen-en-rug-waxen-vrouwen), [facial and head massage](https://glowbydilek.nl/blog/gezichtsmassage-en-hoofdmassage), [deep cleansing facial steps](https://glowbydilek.nl/blog/dieptereinigende-gezichtsbehandeling-stappen)
 
@@ -44,6 +45,7 @@ Appointments are requested online. The visitor chooses one or more treatments an
 - [FAQ](https://glowbydilek.nl/en/faq)
 - [About Dilek](https://glowbydilek.nl/en/about-dilek)
 - [Contact](https://glowbydilek.nl/en/contact)
+- [Bridal and occasion make-up](https://glowbydilek.nl/en/bridal-en-occasion-make-up)
 - [Beauty salon in Amsterdam-Noord](https://glowbydilek.nl/en/beauty-salon-amsterdam-noord)
 - [Blog](https://glowbydilek.nl/en/blog)
 
