@@ -108,8 +108,8 @@ export default async function AppointmentPage({ params, searchParams }: { params
         actions={<Badge tone={st?.tone}>{st?.label ?? appt.status}</Badge>}
       />
       {sp.opgeslagen && <div className="mb-4"><Notice tone="success">{t("✓ Afspraak opgeslagen.")}</Notice></div>}
-      {sp.melding && DONE[sp.melding] && <div className="mb-4"><Notice tone="success">✓ {DONE[sp.melding]}</Notice></div>}
-      {sp.factuur && INVOICE_RESULT[sp.factuur] && <div className="mb-4"><Notice tone={sp.factuur === "blocked" || sp.factuur === "fout" ? "warning" : "info"}>{INVOICE_RESULT[sp.factuur]}{sp.nazorg ? " Het nazorgbericht staat klaar." : ""}</Notice></div>}
+      {sp.melding && DONE[sp.melding] && <div className="mb-4"><Notice tone="success">✓ {t(DONE[sp.melding])}</Notice></div>}
+      {sp.factuur && INVOICE_RESULT[sp.factuur] && <div className="mb-4"><Notice tone={sp.factuur === "blocked" || sp.factuur === "fout" ? "warning" : "info"}>{t(INVOICE_RESULT[sp.factuur])}{sp.nazorg ? ` ${t("Het nazorgbericht staat klaar.")}` : ""}</Notice></div>}
       {sp.mail === "0" && (
         <div className="mb-4">
           <Notice tone="warning">
