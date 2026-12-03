@@ -11,7 +11,7 @@ import { onlineBookingStatus, requestCalendar } from "@/lib/booking/public";
 import { amsterdamToday } from "@/lib/forms/validation";
 import { withDbOrFallback } from "@/lib/db/client";
 import { turnstileSiteKey } from "@/lib/forms/turnstile";
-import { bookingAnchor, href, intlTag } from "@/i18n/config";
+import { bookingAnchor, href, intlTag, pick } from "@/i18n/config";
 import { PageHero } from "@/components/PageHero";
 import { Icon } from "@/components/ui/Icon";
 import { Photo } from "@/components/ui/Photo";
@@ -115,6 +115,21 @@ export async function BookingPage({ locale }: { locale: Locale }) {
               <Icon name="calendar" className="h-6 w-6 text-accent-deep" />
               <h3 className="mt-4 font-serif text-2xl text-ink">{(online?.length ? t.futureOnline : t.future).title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">{(online?.length ? t.futureOnline : t.future).body}</p>
+            </div>
+            {/* Visits at the client's own address: a full reload so the form opens on the request tab with that place chosen. */}
+            <div className="rounded-[1.75rem] border border-line bg-paper p-7" data-reveal>
+              <Icon name="pin" className="h-6 w-6 text-accent-deep" />
+              <h3 className="mt-4 font-serif text-2xl text-ink">{pick(locale, { nl: "Liever op je eigen adres?", en: "Prefer your own address?", tr: "Kendi adresinde mi istersin?" })}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                {pick(locale, {
+                  nl: "Elke behandeling kan op afspraak ook op je eigen adres, in Amsterdam en omgeving.",
+                  en: "Every treatment can also be done at your own address by appointment, in Amsterdam and the surrounding area.",
+                  tr: "Tüm bakımlar randevuyla kendi adresinde de yapılabilir; Amsterdam ve çevresinde.",
+                })}
+              </p>
+              <a href={`${href(locale, "booking")}?plaats=adres#${bookingAnchor}`} className="mt-4 inline-block font-medium text-accent-deep underline underline-offset-4">
+                {pick(locale, { nl: "Afspraak op je eigen adres aanvragen", en: "Request a visit at your address", tr: "Kendi adresinde randevu iste" })}
+              </a>
             </div>
           </div>
         </Container>

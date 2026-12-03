@@ -98,6 +98,12 @@ export function Footer({ locale, dict, nav }: { locale: Locale; dict: Dictionary
                   </li>
                 )}
                 <li className="text-sm leading-relaxed text-paper/65">{dict.common.location}</li>
+                {/* Every treatment can also be done at the client's own address: straight to the request form, and the page about it. */}
+                <li>
+                  <a href={`${href(locale, "booking")}?plaats=adres`} className={linkCls}>
+                    {pick(locale, { nl: "Afspraak op je eigen adres", en: "Appointment at your address", tr: "Kendi adresinde randevu" })}
+                  </a>
+                </li>
               </ul>
               <SocialIcons links={social} label={dict.footer.follow} className="-ml-3 mt-4" />
             </div>
