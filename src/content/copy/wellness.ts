@@ -742,7 +742,7 @@ export const wellnessSections: Record<string, Record<Locale, SectionCopy>> = {
         { q: "Welke massage past bij mij?", a: "Dat hangt af van waar je behoefte aan hebt. Twijfel je? Vermeld het in je aanvraag; Dilek denkt graag met je mee." },
         { q: "Hoe bereid ik me voor op een massage?", a: "Kom bij voorkeur ontspannen en niet met een volle maag. Vertel vooraf of je ergens gevoelig bent, zwanger bent of medicatie gebruikt, zodat de massage daarop wordt afgestemd." },
         { q: "Kan ik een massage combineren met waxen of een gezichtsbehandeling?", a: "Ja. Vermeld in je aanvraag welke behandelingen je wilt combineren; de afspraak wordt daarop afgestemd." },
-        { q: "Is de massage alleen voor vrouwen?", a: "Ja. Glow by Dilek werkt uitsluitend voor vrouwen, rustig en discreet, in Amsterdam-Noord." },
+        { q: "Is de massage alleen voor vrouwen?", a: "Ja. Glow by Dilek werkt uitsluitend voor vrouwen, rustig en discreet, in Amsterdam." },
       ],
     },
     en: {
@@ -757,7 +757,7 @@ export const wellnessSections: Record<string, Record<Locale, SectionCopy>> = {
         { q: "Which massage suits me?", a: "That depends on what you need. Unsure? Mention it in your request; Dilek is happy to help you choose." },
         { q: "How do I prepare for a massage?", a: "Preferably come relaxed and not on a full stomach. Mention beforehand if you are sensitive anywhere, pregnant or taking medication, so the massage is adjusted to that." },
         { q: "Can I combine a massage with waxing or a facial?", a: "Yes. Mention in your request which treatments you would like to combine; the appointment is planned around that." },
-        { q: "Is the massage for women only?", a: "Yes. Glow by Dilek works for women only, calmly and discreetly, in Amsterdam-Noord." },
+        { q: "Is the massage for women only?", a: "Yes. Glow by Dilek works for women only, calmly and discreetly, in Amsterdam." },
       ],
     },
     tr: {
