@@ -163,6 +163,39 @@ export function PanelShell({
     </>
   );
 
+  /* Phone menu: large tap tiles (icon + name) instead of a long text list. */
+  const tile = (n: NavItem, small = false) => (
+    <li key={n.href}>
+      <Link
+        href={n.href}
+        onClick={() => setOpen(false)}
+        aria-current={active(n.href) ? "page" : undefined}
+        className={`relative flex h-full flex-col items-center justify-center gap-1.5 rounded-2xl border px-2 text-center leading-tight transition-colors active:scale-[0.97] ${small ? "min-h-20 text-xs" : "min-h-24 text-[0.82rem] font-medium"} ${
+          active(n.href) ? "border-ink bg-ink text-paper" : "border-line bg-surface text-ink active:bg-sand"
+        }`}
+      >
+        {n.icon && (
+          <span className={`flex items-center justify-center rounded-full ${small ? "h-8 w-8" : "h-10 w-10"} ${active(n.href) ? "bg-paper/15" : "bg-white"}`}>
+            <PanelIcon name={n.icon} className={small ? "h-4 w-4" : "h-5 w-5"} />
+          </span>
+        )}
+        <span className="line-clamp-2">{n.label}</span>
+        {n.badge ? <span className="absolute right-2 top-2 min-w-5 rounded-full bg-accent px-1.5 text-[0.65rem] font-semibold text-ink">{n.badge}</span> : null}
+      </Link>
+    </li>
+  );
+  const sheet = (
+    <>
+      <ul className="grid grid-cols-3 gap-2">{business.map((n) => tile(n))}</ul>
+      {technical.length > 0 && (
+        <>
+          <p className="mb-2 mt-5 px-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted">{moreLabel ?? (lang === "tr" ? "Ayarlar ve yönetim" : "Instellingen & beheer")}</p>
+          <ul className="grid grid-cols-3 gap-2">{technical.map((n) => tile(n, true))}</ul>
+        </>
+      )}
+    </>
+  );
+
   const footer = (
     <div className="space-y-2 border-t border-line pt-3 text-sm">
       {langSwitch(false)}
@@ -217,10 +250,21 @@ export function PanelShell({
           </button>
         </header>
         {open && (
-          <div id="panel-menu" className="fixed inset-x-0 bottom-0 top-[calc(3.5rem+env(safe-area-inset-top)+1px)] z-30 overflow-y-auto bg-white p-4 lg:hidden">
-            <nav aria-label={title}>{links}</nav>
-            <div className="mt-4 pb-[env(safe-area-inset-bottom)]">{footer}</div>
-          </div>
+          <>
+            {/* Tap outside the sheet to close it. */}
+            <button type="button" aria-label={t("close")} onClick={() => setOpen(false)} className="fixed inset-0 z-40 bg-ink/35 lg:hidden" />
+            <div id="panel-menu" role="dialog" aria-modal="true" aria-label={title} className="fixed inset-x-0 bottom-0 z-50 max-h-[85dvh] overflow-y-auto rounded-t-3xl bg-white px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-2 shadow-[0_-8px_30px_rgba(0,0,0,0.12)] lg:hidden">
+              <div className="sticky top-0 -mx-4 mb-3 flex items-center justify-between bg-white px-4 pb-2 pt-1">
+                <span aria-hidden="true" className="absolute left-1/2 top-1 h-1 w-10 -translate-x-1/2 rounded-full bg-line" />
+                <span className="pt-3 font-serif text-lg text-ink">{t("menu")}</span>
+                <button type="button" onClick={() => setOpen(false)} className="mt-2 flex h-10 min-w-10 items-center justify-center rounded-full bg-surface px-4 text-sm font-medium text-ink">
+                  {t("close")}
+                </button>
+              </div>
+              <nav aria-label={title}>{sheet}</nav>
+              <div className="mt-5">{footer}</div>
+            </div>
+          </>
         )}
 
         <main className={`mx-auto max-w-6xl px-4 py-5 sm:px-6 lg:py-8 ${tabs ? "panel-has-tabs pb-[calc(5.5rem+env(safe-area-inset-bottom))] lg:pb-8" : ""}`}>
