@@ -102,7 +102,7 @@ export const tr: Dictionary = {
   common: {
     byAppointment: "Yalnızca randevuyla",
     location: "Glow by Dilek Amsterdam-Noord'dadır ve yalnızca randevuyla çalışır. Tam adresi Dilek onaydan sonra kişisel olarak paylaşır.",
-    homeVisit: "Ağda randevuyla evinde de yapılabilir; Amsterdam ve çevresinde. Talebinde ‘Kendi adresimde’ seçeneğini işaretle.",
+    homeVisit: "Tüm bakımlar (ağda, yüz, masaj ve vücut) randevuyla evinde de yapılabilir; Amsterdam ve çevresinde. Talebinde ‘Kendi adresimde’ seçeneğini işaretle.",
     onRequest: "Talep üzerine",
     goodToKnow: "Bilmekte fayda var",
     moodImage: "Atmosfer görseli",
