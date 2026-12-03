@@ -98,6 +98,14 @@ export function AppointmentForm({
     // eslint-disable-next-line react-hooks/set-state-in-effect -- open the category of the preselected treatment
     setActive(sectionOf.get(wanted) ?? sections[0]?.id ?? "");
   }, [ids, sectionOf, sections]);
+  // Home visit from the URL (?plaats=adres, ?place=home or ?yer=ev): open with "at my own address".
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    if (q.get("plaats") === "adres" || q.get("place") === "home" || q.get("yer") === "ev") {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time sync from the URL after hydration
+      setPlace("home");
+    }
+  }, []);
 
   const toggle = (id: string) => {
     setTreatments((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
@@ -257,7 +265,7 @@ export function AppointmentForm({
         )}
       </fieldset>
 
-      {anyPicked && (
+      {(anyPicked || place === "home") && (
         <fieldset className="min-w-0">
           <legend className="text-[0.72rem] font-medium uppercase tracking-[0.18em] text-ink">{PLACE[locale].legend}</legend>
           <div className="mt-3 flex flex-wrap gap-2">
