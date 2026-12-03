@@ -31,7 +31,7 @@ New emails in the `hello@glowbydilek.nl` INBOX are imported as messages under **
 - Skipped: mail from our own address (the site's own notifications), newsletters, auto-replies and bounces.
 - Each Message-ID is imported once (`settings` key `mailbox:mid:<sha1>`); progress is kept in `mailbox:imap`.
 - New imported messages create the usual "Nieuw bericht van een klant" notification and push.
-- **Antwoord versturen** on a message sends the reply from `hello@` (threaded with In-Reply-To/References), keeps a copy under the message and marks it *Beantwoord*.
+- **Antwoord versturen** on a message sends the reply from `hello@` (threaded with In-Reply-To/References), keeps a copy under the message and marks it *Beantwoord*. The exact sent message is also stored (IMAP APPEND, marked read) in the mailbox's Sent folder, so webmail keeps the full history too. Berichten has two tabs: **Ontvangen** and **Verzonden** (all answers sent from the agenda).
 
 ## Behaviour
 
