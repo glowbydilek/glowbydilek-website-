@@ -16,7 +16,7 @@ export const en: Dictionary = {
       home: {
         title: "Ladies-only beauty salon in Amsterdam | Glow by Dilek",
         description:
-          "Ladies-only beauty salon in Amsterdam-Noord: facials, massages and waxing, women only and by appointment. Clients from all over Amsterdam and the region welcome.",
+          "Ladies-only beauty salon in Amsterdam: facials, massages and waxing, women only and by appointment. Clients from all over Amsterdam and the region welcome.",
       },
       treatments: {
         title: "Women-only waxing in Amsterdam",
@@ -29,12 +29,12 @@ export const en: Dictionary = {
           "Prices for waxing, massage and facials in Amsterdam, women only: the price and duration of every treatment at Glow by Dilek, clearly listed.",
       },
       about: {
-        title: "About Dilek, women-only in Amsterdam-Noord",
+        title: "About Dilek, women-only in Amsterdam",
         description:
           "The story and approach behind Glow by Dilek: personal beauty treatments and relaxation, built around calm, care and honest advice.",
       },
       contact: {
-        title: "Contact and questions, Amsterdam-Noord",
+        title: "Contact and questions, Amsterdam",
         description:
           "A question about a treatment or an appointment? Send a message through the form or email hello@glowbydilek.nl. Dilek replies personally.",
       },
@@ -49,7 +49,7 @@ export const en: Dictionary = {
       },
       blog: {
         title: "Blog: tips on waxing and skincare",
-        description: "Practical tips and honest explanations about waxing, preparation and aftercare from Glow by Dilek, a women-only beauty salon in Amsterdam-Noord.",
+        description: "Practical tips and honest explanations about waxing, preparation and aftercare from Glow by Dilek, a women-only beauty salon in Amsterdam.",
       },
       privacy: {
         title: "Privacy statement",
@@ -100,7 +100,7 @@ export const en: Dictionary = {
   },
   common: {
     byAppointment: "By appointment only",
-    location: "Glow by Dilek is in Amsterdam-Noord and works by appointment only. Dilek shares the exact address personally after confirmation.",
+    location: "Glow by Dilek is in Amsterdam and works by appointment only. Dilek shares the exact address personally after confirmation.",
     homeVisit: "Every treatment (waxing, facials, massage and body) can also be done at your own address by appointment, in Amsterdam and the surrounding area. Choose ‘At my own address’ in your request.",
     onRequest: "On request",
     goodToKnow: "Good to know",
@@ -238,7 +238,7 @@ export const en: Dictionary = {
       },
       {
         q: "Where do treatments take place?",
-        a: "Glow by Dilek is in Amsterdam-Noord and works by appointment only. Dilek shares the exact address personally after confirmation.",
+        a: "Glow by Dilek is in Amsterdam and works by appointment only. Dilek shares the exact address personally after confirmation.",
       },
       {
         q: "Is Glow by Dilek for women only?",

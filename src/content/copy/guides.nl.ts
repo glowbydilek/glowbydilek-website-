@@ -30,7 +30,7 @@ export const guidesNl: Record<GuideKey, GuideCopy> = {
         title: "3. Je ontvangt een persoonlijke bevestiging",
         paragraphs: [
           "Pas als Dilek de afspraak persoonlijk heeft bevestigd, staat hij vast. In die bevestiging staan de datum, het tijdstip en de praktische informatie die je nodig hebt.",
-          "Glow by Dilek zit in Amsterdam-Noord en werkt uitsluitend op afspraak. Het exacte adres deelt Dilek persoonlijk na bevestiging.",
+          "Glow by Dilek zit in Amsterdam en werkt uitsluitend op afspraak. Het exacte adres deelt Dilek persoonlijk na bevestiging.",
         ],
       },
       {
@@ -65,7 +65,7 @@ export const guidesNl: Record<GuideKey, GuideCopy> = {
       },
       {
         q: "Waar vindt de behandeling plaats?",
-        a: "Glow by Dilek zit in Amsterdam-Noord en werkt uitsluitend op afspraak. Het exacte adres deelt Dilek persoonlijk na bevestiging.",
+        a: "Glow by Dilek zit in Amsterdam en werkt uitsluitend op afspraak. Het exacte adres deelt Dilek persoonlijk na bevestiging.",
       },
       {
         q: "Kan ik ook eerst een vraag stellen?",
@@ -289,7 +289,7 @@ export const faqPageNl: FaqPageCopy = {
         },
         {
           q: "Waar vinden de behandelingen plaats?",
-          a: "Glow by Dilek zit in Amsterdam-Noord en werkt uitsluitend op afspraak. Het exacte adres deelt Dilek persoonlijk na bevestiging.",
+          a: "Glow by Dilek zit in Amsterdam en werkt uitsluitend op afspraak. Het exacte adres deelt Dilek persoonlijk na bevestiging.",
         },
         {
           q: "Is Glow by Dilek ladies-only?",
@@ -297,7 +297,7 @@ export const faqPageNl: FaqPageCopy = {
         },
         {
           q: "In welk deel van Amsterdam zit Glow by Dilek?",
-          a: "Glow by Dilek zit in Amsterdam-Noord. Klanten komen uit heel Amsterdam en de regio, bijvoorbeeld uit Amstelveen, Diemen, Zaandam en Haarlem. Het exacte adres deelt Dilek persoonlijk zodra je afspraak is bevestigd.",
+          a: "Glow by Dilek zit in Amsterdam. Klanten komen uit heel Amsterdam en de regio, bijvoorbeeld uit Amstelveen, Diemen, Zaandam en Haarlem. Het exacte adres deelt Dilek persoonlijk zodra je afspraak is bevestigd.",
         },
         {
           q: "Kan Dilek ook bij mij langskomen?",

@@ -44,11 +44,11 @@ test("no public source mentions a home-based location", () => {
 test("the approved location sentence is used in both languages", () => {
   assert.equal(
     getDictionary("nl").common.location,
-    "Glow by Dilek zit in Amsterdam-Noord en werkt uitsluitend op afspraak. Het exacte adres deelt Dilek persoonlijk na bevestiging.",
+    "Glow by Dilek zit in Amsterdam en werkt uitsluitend op afspraak. Het exacte adres deelt Dilek persoonlijk na bevestiging.",
   );
   assert.equal(
     getDictionary("en").common.location,
-    "Glow by Dilek is in Amsterdam-Noord and works by appointment only. Dilek shares the exact address personally after confirmation.",
+    "Glow by Dilek is in Amsterdam and works by appointment only. Dilek shares the exact address personally after confirmation.",
   );
 });
 

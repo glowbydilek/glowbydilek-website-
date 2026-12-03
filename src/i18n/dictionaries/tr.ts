@@ -50,7 +50,7 @@ export const tr: Dictionary = {
       },
       blog: {
         title: "Blog: ağda ve cilt bakımı ipuçları",
-        description: "Ağda, hazırlık ve bakım sonrası hakkında pratik ipuçları ve dürüst açıklamalar; Amsterdam-Noord'daki kadınlara özel güzellik salonu Glow by Dilek'ten.",
+        description: "Ağda, hazırlık ve bakım sonrası hakkında pratik ipuçları ve dürüst açıklamalar; Amsterdam'daki kadınlara özel güzellik salonu Glow by Dilek'ten.",
       },
       privacy: {
         title: "Gizlilik bildirimi",
@@ -101,7 +101,7 @@ export const tr: Dictionary = {
   },
   common: {
     byAppointment: "Yalnızca randevuyla",
-    location: "Glow by Dilek Amsterdam-Noord'dadır ve yalnızca randevuyla çalışır. Tam adresi Dilek onaydan sonra kişisel olarak paylaşır.",
+    location: "Glow by Dilek Amsterdam'dadır ve yalnızca randevuyla çalışır. Tam adresi Dilek onaydan sonra kişisel olarak paylaşır.",
     homeVisit: "Tüm bakımlar (ağda, yüz, masaj ve vücut) randevuyla evinde de yapılabilir; Amsterdam ve çevresinde. Talebinde ‘Kendi adresimde’ seçeneğini işaretle.",
     onRequest: "Talep üzerine",
     goodToKnow: "Bilmekte fayda var",
@@ -239,7 +239,7 @@ export const tr: Dictionary = {
       },
       {
         q: "Bakımlar nerede yapılıyor?",
-        a: "Glow by Dilek Amsterdam-Noord'dadır ve yalnızca randevuyla çalışır. Tam adresi Dilek onaydan sonra kişisel olarak paylaşır.",
+        a: "Glow by Dilek Amsterdam'dadır ve yalnızca randevuyla çalışır. Tam adresi Dilek onaydan sonra kişisel olarak paylaşır.",
       },
       {
         q: "Glow by Dilek yalnızca kadınlara mı hizmet veriyor?",

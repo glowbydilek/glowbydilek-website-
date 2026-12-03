@@ -390,21 +390,21 @@ export function AppointmentForm({
 const PLACE: Record<"nl" | "en" | "tr", { legend: string; salon: string; home: string; homeHint: string; tag: string }> = {
   nl: {
     legend: "Waar wil je waxen?",
-    salon: "In de salon (Amsterdam-Noord)",
+    salon: "In de salon (Amsterdam)",
     home: "Op mijn eigen adres",
     homeHint: "Alle behandelingen kunnen op afspraak ook op je eigen adres, in Amsterdam en omgeving. Zet je adres bij de opmerkingen of Dilek vraagt het persoonlijk.",
     tag: "[Op mijn eigen adres]",
   },
   en: {
     legend: "Where would you like your waxing?",
-    salon: "At the salon (Amsterdam-Noord)",
+    salon: "At the salon (Amsterdam)",
     home: "At my own address",
     homeHint: "Every treatment can also be done at your own address by appointment, in Amsterdam and the surrounding area. Add your address in the notes or Dilek will ask personally.",
     tag: "[At my own address]",
   },
   tr: {
     legend: "Ağdayı nerede istersin?",
-    salon: "Salonda (Amsterdam-Noord)",
+    salon: "Salonda (Amsterdam)",
     home: "Kendi adresimde",
     homeHint: "Tüm bakımlar randevuyla kendi adresinde de yapılabilir; Amsterdam ve çevresinde. Adresini notlara yaz ya da Dilek kişisel olarak sorar.",
     tag: "[Kendi adresimde]",
