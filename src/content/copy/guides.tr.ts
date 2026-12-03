@@ -312,7 +312,7 @@ export const faqPageTr: FaqPageCopy = {
         },
         {
           q: "Dilek evime de gelebilir mi?",
-          a: "Evet, ağda randevuyla evinde de yapılabilir; Amsterdam ve çevresinde. Talebinde ‘Kendi adresimde’ seçeneğini işaretle; Dilek randevuyu seninle kişisel olarak ayarlar.",
+          a: "Evet, tüm bakımlar (ağda, yüz bakımı, masaj ve vücut bakımı) randevuyla evinde de yapılabilir; Amsterdam ve çevresinde. Talebinde ‘Kendi adresimde’ seçeneğini işaretle; Dilek randevuyu seninle kişisel olarak ayarlar.",
         },
         {
           q: "Bir bakım ne kadar tutuyor?",
