@@ -106,5 +106,6 @@ export const AGENDA_PAGE_PERM: Record<string, Perm | "owner"> = {
   "/agenda/openstaand": "finance",
   "/agenda/werktijden": "hours.manage",
   "/agenda/instellingen": "owner",
+  "/agenda/beheer": "agenda.view",
   "/admin/beveiliging": "agenda.view",
 };

@@ -43,6 +43,7 @@ const PRIVATE = [
   "/agenda/uitgaven",
   "/agenda/werktijden",
   "/agenda/instellingen",
+  "/agenda/beheer",
   "/admin",
   "/admin/prijzen",
   "/admin/behandelingen",
