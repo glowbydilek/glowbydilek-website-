@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { PanelMonogram } from "./PanelMonogram";
 import { logoutAction } from "@/lib/private/authActions";
 import { PanelIcon } from "./PanelIcon";
@@ -12,6 +12,10 @@ import { setPanelLangAction } from "@/lib/private/panelLangActions";
 
 export type NavItem = { href: string; label: string; icon?: string; badge?: number; technical?: boolean; /** Other paths that highlight this item (e.g. Finance covers invoices and expenses). */ match?: string[] };
 
+/** Settings pages of the Agenda, shown on their own screen (/agenda/beheer), apart from the daily work. */
+export const SETTINGS_HUB = "/agenda/beheer";
+export const PanelSettingsContext = createContext<{ items: NavItem[]; admin: { href: string; label: string } } | null>(null);
+
 /** Where "Back" goes when there is no in-app history: the parent list of a detail page. */
 const BACK_PARENT: [RegExp, string][] = [
   [/^\/agenda\/klanten\/(\d+)\/consultatie$/, "/agenda/klanten/$1"],
@@ -20,6 +24,7 @@ const BACK_PARENT: [RegExp, string][] = [
   [/^\/agenda\/berichten\/.+$/, "/agenda/berichten"],
   [/^\/agenda\/intake\/.+$/, "/agenda/intake"],
   [/^\/agenda\/afspraak\/.+$/, "/agenda/kalender"],
+  [/^\/agenda\/(werktijden|instellingen)$/, SETTINGS_HUB],
   [/^\/admin\/paginas\/.+$/, "/admin/paginas"],
   [/^\/admin\/(.+)\/.+$/, "/admin/$1"],
 ];
@@ -147,11 +152,27 @@ export function PanelShell({
   const business = nav.filter((n) => !n.technical);
   const technical = nav.filter((n) => n.technical);
   const technicalOpen = technical.some((n) => active(n.href));
+  // Agenda: settings are a separate place, reached through one entry (the work menu stays short).
+  const hubbed = area === "agenda" && technical.length > 0;
+  const settingsLabel = moreLabel ?? (lang === "tr" ? "Ayarlar ve yönetim" : "Instellingen & beheer");
+  const settingsActive = hubbed && (pathname === SETTINGS_HUB || technicalOpen);
   // Daily business items first; technical configuration (analytics, SEO, theme, system) folded away underneath.
   const links = (
     <>
       <ul className="space-y-0.5">{business.map(item)}</ul>
-      {technical.length > 0 && (
+      {hubbed ? (
+        <Link
+          href={SETTINGS_HUB}
+          aria-current={settingsActive ? "page" : undefined}
+          className={`mt-3 flex min-h-11 items-center justify-between rounded-xl border-t border-line px-3 pt-2 text-[0.95rem] ${settingsActive ? "bg-ink text-paper" : "text-ink hover:bg-ink/6"}`}
+        >
+          <span className="flex items-center gap-3">
+            <PanelIcon name="settings" className={`h-5 w-5 ${settingsActive ? "text-paper" : "text-muted"}`} />
+            {settingsLabel}
+          </span>
+          <span aria-hidden="true">›</span>
+        </Link>
+      ) : technical.length > 0 && (
         <details className="mt-3 border-t border-line pt-2" open={technicalOpen}>
           <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-xl px-3 text-xs font-semibold uppercase tracking-[0.14em] text-muted hover:bg-ink/6 [&::-webkit-details-marker]:hidden">
             {moreLabel ?? (lang === "tr" ? "Web sitesi ve teknik yönetim" : "Websitebeheer & technisch")}
@@ -187,9 +208,23 @@ export function PanelShell({
   const sheet = (
     <>
       <ul className="grid grid-cols-3 gap-2">{business.map((n) => tile(n))}</ul>
-      {technical.length > 0 && (
+      {hubbed ? (
+        <Link
+          href={SETTINGS_HUB}
+          onClick={() => setOpen(false)}
+          className="mt-4 flex min-h-14 items-center justify-between rounded-2xl border border-line bg-white px-4 text-[0.95rem] font-medium text-ink active:bg-sand"
+        >
+          <span className="flex items-center gap-3">
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-surface">
+              <PanelIcon name="settings" className="h-5 w-5" />
+            </span>
+            {settingsLabel}
+          </span>
+          <span aria-hidden="true" className="text-muted">›</span>
+        </Link>
+      ) : technical.length > 0 && (
         <>
-          <p className="mb-2 mt-5 px-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted">{moreLabel ?? (lang === "tr" ? "Ayarlar ve yönetim" : "Instellingen & beheer")}</p>
+          <p className="mb-2 mt-5 px-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted">{settingsLabel}</p>
           <ul className="grid grid-cols-3 gap-2">{technical.map((n) => tile(n, true))}</ul>
         </>
       )}
@@ -199,9 +234,11 @@ export function PanelShell({
   const footer = (
     <div className="space-y-2 border-t border-line pt-3 text-sm">
       {langSwitch(false)}
-      <Link href={other.href} className="flex min-h-11 items-center rounded-xl px-3 text-accent-deep hover:bg-ink/6">
-        {other.label} →
-      </Link>
+      {!hubbed && (
+        <Link href={other.href} className="flex min-h-11 items-center rounded-xl px-3 text-accent-deep hover:bg-ink/6">
+          {other.label} →
+        </Link>
+      )}
       <a href="/" target="_blank" rel="noopener" className="flex min-h-11 items-center rounded-xl px-3 text-muted hover:bg-ink/6">
         {t("viewSite")} ↗
       </a>
@@ -254,7 +291,7 @@ export function PanelShell({
             {/* Tap outside the sheet to close it. */}
             <button type="button" aria-label={t("close")} onClick={() => setOpen(false)} className="fixed inset-0 z-40 bg-ink/35 lg:hidden" />
             <div id="panel-menu" role="dialog" aria-modal="true" aria-label={title} className="fixed inset-x-0 bottom-0 z-50 max-h-[85dvh] overflow-y-auto rounded-t-3xl bg-white px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-2 shadow-[0_-8px_30px_rgba(0,0,0,0.12)] lg:hidden">
-              <div className="sticky top-0 -mx-4 mb-3 flex items-center justify-between bg-white px-4 pb-2 pt-1">
+              <div className="sticky top-0 z-10 -mx-4 mb-3 flex items-center justify-between bg-white px-4 pb-2 pt-1">
                 <span aria-hidden="true" className="absolute left-1/2 top-1 h-1 w-10 -translate-x-1/2 rounded-full bg-line" />
                 <span className="pt-3 font-serif text-lg text-ink">{t("menu")}</span>
                 <button type="button" onClick={() => setOpen(false)} className="mt-2 flex h-10 min-w-10 items-center justify-center rounded-full bg-surface px-4 text-sm font-medium text-ink">
@@ -296,7 +333,7 @@ export function PanelShell({
               </ul>
             </nav>
           )}
-          {children}
+          <PanelSettingsContext.Provider value={hubbed ? { items: technical, admin: other } : null}>{children}</PanelSettingsContext.Provider>
         </main>
 
         {tabs && (
