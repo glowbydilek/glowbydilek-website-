@@ -19,6 +19,8 @@ export const TR: Record<string, string> = {
   "Schrijf eerst je antwoord.": "Önce yanıtını yaz.",
   "Versturen lukte niet. Probeer het opnieuw of antwoord via je mail-app.": "Gönderilemedi. Tekrar dene veya mail uygulamandan yanıtla.",
   "e-mail": "e-posta",
+  "Instellingen & beheer": "Ayarlar ve yönetim",
+  "Openingstijden, prijzen, behandelingen, bedrijfsgegevens en instellingen. Dit verander je af en toe; je dagelijkse werk staat in het menu.": "Çalışma saatleri, fiyatlar, işlemler, şirket bilgileri ve ayarlar. Bunları arada bir değiştirirsin; günlük işlerin menüde.",
   "Ontvangen": "Gelen",
   "Verzonden": "Gönderilen",
   "Aan": "Alıcı:",
