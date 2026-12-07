@@ -114,7 +114,7 @@ export async function GET() {
     "",
     "## Frequently asked questions",
     "- Is Glow by Dilek only for women? Yes. Treatments are for women only, by appointment.",
-    "- Can I have a treatment at home? Yes. Every treatment can be booked as a home visit in Amsterdam and the surrounding area.",
+    "- Can I have a treatment at my own address? Yes. Every treatment can be booked as a home visit in Amsterdam and the surrounding area.",
     "- How long should hair be for waxing? At least 0.5 cm, about the length of a grain of rice, usually two to four weeks after shaving.",
     "- Does waxing hurt? You feel a short, sharp sensation that fades quickly. The first time is usually the most sensitive; with regular waxing many clients find it less intense.",
     "- How do I book? Request an appointment online; Dilek confirms it personally by email.",
