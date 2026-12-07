@@ -104,6 +104,13 @@ export function Footer({ locale, dict, nav }: { locale: Locale; dict: Dictionary
                     {pick(locale, { nl: "Afspraak op je eigen adres", en: "Appointment at your address", tr: "Kendi adresinde randevu" })}
                   </a>
                 </li>
+                {locale !== "tr" && (
+                  <li>
+                    <Link href={locale === "nl" ? "/info/behandelingen-aan-huis" : "/en/info/treatments-at-home"} className={linkCls}>
+                      {pick(locale, { nl: "Alle behandelingen op je eigen adres", en: "All treatments at your address", tr: "" })}
+                    </Link>
+                  </li>
+                )}
               </ul>
               <SocialIcons links={social} label={dict.footer.follow} className="-ml-3 mt-4" />
             </div>
