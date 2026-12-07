@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ClosingCta } from "@/components/ClosingCta";
+import { RelatedArticleLinks, relatedPosts } from "@/components/RelatedArticles";
 import { Container } from "@/components/Container";
 import { Faq, faqJsonLd } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -97,6 +98,7 @@ export function ArticlePage({
               </ul>
             </div>
           )}
+          <RelatedArticleLinks locale={locale} posts={relatedPosts(locale, copy.treatments as readonly string[], copy.seoTitle)} />
           <div>
             <h2 className="eyebrow">{dict.blog.readAlso}</h2>
             <ul className="mt-6 grid gap-4 sm:grid-cols-3">

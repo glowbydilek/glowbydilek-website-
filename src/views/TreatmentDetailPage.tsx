@@ -4,6 +4,7 @@ import { Faq, faqJsonLd } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero, sectionHeroStyle } from "@/components/PageHero";
 import { TreatmentCard } from "@/components/TreatmentCard";
+import { RelatedArticles } from "@/components/RelatedArticles";
 import { ButtonLink } from "@/components/ui/Button";
 import { OfferBadge } from "@/components/OfferBadge";
 import { CheckList } from "@/components/ui/CheckList";
@@ -392,6 +393,7 @@ export function TreatmentDetailPage({
             item.pricing.mode !== "on_request" && item.pricing.cents ? { cents: item.pricing.cents, from: item.pricing.mode === "from", minutes: item.durationMinutes } : undefined,
           )}
         />
+        <RelatedArticles locale={locale} treatments={[id]} />
       </>
     ),
   };

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ClosingCta } from "@/components/ClosingCta";
+import { RelatedArticles } from "@/components/RelatedArticles";
 import { Container } from "@/components/Container";
 import { Faq, faqJsonLd } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -210,6 +211,7 @@ export function CategoryPage({ locale, id }: { locale: Locale; id: string }) {
     closing: (
       <>
         <JsonLd data={singleServiceJsonLd(locale, c.seoTitle, c.seoDescription, path)} />
+        <RelatedArticles locale={locale} treatments={items.map((i) => i.id)} />
         <ClosingCta locale={locale} dict={dict} />
       </>
     ),

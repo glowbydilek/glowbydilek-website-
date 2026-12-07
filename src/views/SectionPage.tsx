@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ClosingCta } from "@/components/ClosingCta";
+import { RelatedArticles } from "@/components/RelatedArticles";
 import { Container } from "@/components/Container";
 import { Faq, faqJsonLd } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
@@ -138,6 +139,7 @@ export function SectionPage({ locale, section }: { locale: Locale; section: Sect
   }
 
   blocks.push(<JsonLd key="ld" data={singleServiceJsonLd(locale, c.seoTitle, c.seoDescription, sectionHref(locale, section))} />);
+  blocks.push(<RelatedArticles key="articles" locale={locale} treatments={publicItems({ sectionId: section.id, locale }).map((i) => i.id)} />);
   blocks.push(<ClosingCta key="closing" locale={locale} dict={dict} />);
   return <>{blocks}</>;
 }
