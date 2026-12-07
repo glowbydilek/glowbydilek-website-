@@ -9,11 +9,11 @@ import { categoryHref, localeLabels, locales, postHref, routes, treatmentHref, t
 import { getDictionary } from "@/i18n/dictionaries";
 
 /**
- * Languages that search engines may index. Turkish stays reachable for
- * visitors (language menu) but is noindex and not in the sitemap until the
- * owner approves it for search (decision 4 Nov 2026).
+ * Languages that search engines may index. Turkish was noindex until the
+ * owner approved it for search and AI answers (7 Dec 2026); Turkish catalogue
+ * entries still only appear once they have a Turkish name (see translated()).
  */
-export const INDEXED_LOCALES: readonly Locale[] = ["nl", "en"];
+export const INDEXED_LOCALES: readonly Locale[] = ["nl", "en", "tr"];
 export const isIndexedLocale = (l: Locale) => INDEXED_LOCALES.includes(l);
 
 /**
